@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>13 · Sugestões em teste</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+/* Página de teste: se a equipe não gostar, sai inteira (apagar este arquivo e a linha dele na lista). */
+.pagina { grid-template-columns: 330px 1fr; grid-template-rows: 1fr; }
+.lado { padding: 40px 34px; display: flex; flex-direction: column; }
+.lado .secao { color: var(--cinza); }
+.selo { align-self: flex-start; margin: 18px 0 20px; font-family: var(--titulo); font-weight: 700; font-size: 13px; letter-spacing: .18em; padding: 9px 14px; border-radius: 999px; border: 1.5px dashed #B27A45; color: #8A5A2E; }
+.lado h1 { font-size: 40px; margin-bottom: 14px; }
+.lado p { font-size: 17px; color: #4A463F; line-height: 1.5; }
+.lado ol { list-style: none; margin-top: auto; }
+.lado li { border-top: 1px solid var(--linha); padding: 13px 0; font-family: var(--titulo); font-size: 15px; line-height: 1.35; }
+.lado li b { display: block; font-size: 13px; letter-spacing: .16em; color: #B27A45; margin-bottom: 4px; }
+
+.fila { display: flex; gap: 24px; align-items: flex-start; justify-content: center; padding-top: 6px; }
+.item { width: 478px; }
+.st { position: relative; width: 478px; height: 850px; border-radius: 26px; overflow: hidden; box-shadow: 0 22px 48px rgba(20,20,20,.2); color: #fff; }
+.st > * { position: absolute; }
+.grao { inset: 0; opacity: .16; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.sim { top: 34px; left: 34px; width: 52px; }
+.rot { top: 50px; right: 34px; font-family: var(--titulo); font-weight: 700; font-size: 12px; letter-spacing: .2em; }
+.tit { left: 34px; right: 30px; bottom: 92px; font-family: var(--titulo); font-weight: 700; font-size: 66px; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; }
+.sub { left: 36px; bottom: 50px; font-family: var(--texto); font-size: 19px; }
+.cap { margin-top: 16px; font-family: var(--titulo); }
+.cap b { display: block; font-size: 15px; letter-spacing: .18em; color: var(--cinza); margin-bottom: 4px; }
+.cap span { font-size: 15px; color: #4A463F; line-height: 1.4; }
+
+/* 1 · degradê-luz: luz de vela no café */
+.s1 { background:
+  radial-gradient(130% 75% at 105% -5%, rgba(233,220,200,.55), rgba(200,169,130,.45) 22%, rgba(178,122,69,.38) 42%, rgba(178,122,69,0) 75%),
+  radial-gradient(90% 60% at -10% 110%, rgba(178,122,69,.28), rgba(178,122,69,0) 70%),
+  linear-gradient(170deg, #5C3D2A, #3B2619 60%); }
+/* 2 · coroa gigante recortada, tom sobre tom */
+.s2 { color: var(--preto); background: radial-gradient(80% 50% at 20% 10%, #F8F5F0, #E9DCC8 60%); }
+.s2 .gig { width: 900px; right: -330px; bottom: 140px; transform: rotate(-9deg); }
+/* 3 · foto dentro da coroa */
+.s3 { background: radial-gradient(70% 45% at 50% 34%, rgba(178,122,69,.7), rgba(178,122,69,0) 70%), #3B2619; }
+.s3 .janela { width: 440px; left: 19px; top: 140px; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro lado">
+    <div class="secao"><b>13</b>Sugestões</div>
+    <span class="selo">EM TESTE</span>
+    <h1>Ideias da pasta de referências.</h1>
+    <p>Três jeitos de usar o que já é da marca com mais força. Ficam aqui como sugestão: se a equipe não gostar, esta página sai inteira.</p>
+    <ol>
+      <li><b>01</b>Degradê como luz, com granulado, só na paleta terra</li>
+      <li><b>02</b>Coroa gigante e cortada pela borda, tom sobre tom</li>
+      <li><b>03</b>A foto entra dentro da forma da coroa</li>
+    </ol>
+  </section>
+  <section class="fila">
+    <div class="item">
+      <div class="st s1">
+        <img class="sim" src="../vetores/simbolo_branco.svg" alt="">
+        <div class="rot">CULTO DE DOMINGO</div>
+        <div class="tit">Nosso domingo começa aqui</div>
+        <div class="sub">Às 18h, na sede.</div>
+        <div class="grao"></div>
+      </div>
+      <div class="cap"><b>01 · DEGRADÊ-LUZ</b><span>Café no fundo, caramelo e areia brilhando num canto, como luz de vela. O granulado tira o ar de digital.</span></div>
+    </div>
+    <div class="item">
+      <div class="st s2">
+        <svg class="gig" id="gig" viewBox="119 156 262 191"></svg>
+        <img class="sim" src="../vetores/simbolo_preto.svg" alt="">
+        <div class="rot">PRIMEIRO DOMINGO</div>
+        <div class="tit">Santa Ceia</div>
+        <div class="sub">Venha participar à mesa.</div>
+        <div class="grao" style="opacity:.1"></div>
+      </div>
+      <div class="cap"><b>02 · COROA RECORTADA, MAIOR</b><span>A coroa vira paisagem: enorme, cortada, num bege um tom acima do fundo. Aparece sem gritar.</span></div>
+    </div>
+    <div class="item">
+      <div class="st s3">
+        <svg class="janela" id="janela" viewBox="119 156 262 191"></svg>
+        <img class="sim" src="../vetores/simbolo_branco.svg" alt="">
+        <div class="tit">Esperamos por você</div>
+        <div class="sub">Domingo, 18h.</div>
+        <div class="grao"></div>
+      </div>
+      <div class="cap"><b>03 · FOTO NA COROA</b><span>No lugar do arco das referências, a janela da foto é a própria coroa. A forma já é da marca.</span></div>
+    </div>
+  </section>
+</main>
+<script>
+// a coroa do símbolo, com o recorte oval da base
+const MASK = (id) => `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500">
+  <rect width="500" height="500" fill="#fff"/>
+  <path fill="#000" d="M168,313 a88,28 0 1,0 176,0 a88,28 0 1,0 -176,0 Z"/>
+  <path fill="#fff" d="M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z"/>
+  <path fill="#000" d="M210,301 a60,13 0 1,0 120,0 a60,13 0 1,0 -120,0 Z"/></mask></defs>`;
+const FORMA = '<path d="M121,199 L190,222 L250,158 L310,222 L379,199 L346,313 L167,313 Z"/><path d="M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z"/>';
+document.getElementById('gig').innerHTML = MASK('m1') + `<g fill="#D9C6A8" mask="url(#m1)">${FORMA}</g>`;
+document.getElementById('janela').innerHTML = MASK('m2') +
+  `<clipPath id="c2">${FORMA}</clipPath><g mask="url(#m2)"><image href="img/ministro_close.jpg" x="112" y="150" width="276" height="205" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/></g>`;
+</script>
+</body></html>

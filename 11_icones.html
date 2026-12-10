@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>11 · Ícones</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 420px 1fr; }
+.intro { padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--areia); margin-bottom: 34px; }
+.intro h1 { font-size: 54px; margin-bottom: 26px; }
+.intro p { font-size: 20px; color: #D8D4CC; margin-bottom: 18px; }
+.regras { margin-top: auto; display: grid; gap: 12px; }
+.regras div { font-family: var(--titulo); font-size: 16px; letter-spacing: .04em; color: #D8D4CC; display: flex; gap: 14px; align-items: baseline; }
+.regras b { color: var(--areia); min-width: 26px; }
+
+.grade { padding: 48px 56px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 28px 24px; align-items: center; }
+.ic { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.ic .bola { width: 196px; height: 196px; border-radius: 50%; display: grid; place-items: center; }
+.ic .bola img { width: 92px; }
+.ic span { font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: var(--preto); }
+
+.construcao .bola { background: var(--branco); border: 2px solid var(--linha); position: relative; overflow: hidden; }
+.construcao svg { width: 150px; height: 150px; }
+.construcao span { color: var(--cinza); }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco escuro intro">
+    <div class="secao"><b>11</b>Ícones</div>
+    <h1>Os mesmos traços em todo lugar.</h1>
+    <p>São os ícones dos destaques do Instagram, redesenhados para usar também no site, na apostila e nos avisos.</p>
+    <p>Cada ministério ou assunto tem o seu ícone. Um novo segue as mesmas regras.</p>
+    <div class="regras">
+      <div><b>01</b>Linha fina, sem preenchimento</div>
+      <div><b>02</b>Pontas e cantos arredondados</div>
+      <div><b>03</b>Sempre dentro de um círculo</div>
+      <div><b>04</b>Círculo em uma cor da paleta</div>
+      <div><b>05</b>Branco no escuro, preto no claro</div>
+    </div>
+  </section>
+
+  <section class="bloco claro grade" id="grade"></section>
+</main>
+<script>
+// [arquivo, rótulo, cor do círculo, ícone branco?]
+const ICONES = [
+  ['igreja', 'Nossa Igreja', '#5F6B3E', 1],
+  ['cultos', 'Cultos', '#C8A982', 0],
+  ['localizacao', 'Localização', '#5C3D2A', 1],
+  ['testemunhos', 'Testemunhos', '#E9DCC8', 0],
+  ['comece-aqui', 'Comece Aqui', '#141414', 1],
+  ['benditas', 'Benditas', '#C8A982', 0],
+  ['criancas', 'Crianças', '#5F6B3E', 1],
+  ['kainos', 'Jovens Kainos', '#E9DCC8', 0],
+  ['palavra', 'Palavra', '#141414', 1],
+];
+// grade de construção: 48 unidades, área segura de 4, ícone de exemplo por cima
+let linhas = '';
+for (let i = 0; i <= 48; i += 4) linhas += `<path d="M${i} 0V48M0 ${i}H48" stroke="#E4DFD5" stroke-width=".25"/>`;
+const construcao = `<div class="ic construcao"><div class="bola"><svg viewBox="-2 -2 52 52">${linhas}
+  <rect x="4" y="4" width="40" height="40" fill="none" stroke="#C8A982" stroke-width=".4" stroke-dasharray="1 1"/>
+  <g fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 2.5V10M20.5 5.5H27.5"/><path d="M7 23L24 10L41 23"/><path d="M11.5 20V41H36.5V20"/><path d="M20 41V33A4 4 0 0 1 28 33V41"/></g>
+  </svg></div><span>Grade 48 · traço 2,5</span></div>`;
+document.getElementById('grade').innerHTML = ICONES.map(([f, n, c, b]) =>
+  `<div class="ic"><div class="bola" style="background:${c}"><img src="../vetores/icones/${f}_${b ? 'branco' : 'preto'}.svg" alt=""></div><span>${n}</span></div>`
+).join('') + construcao;
+</script>
+</body></html>

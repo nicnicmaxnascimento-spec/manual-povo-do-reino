@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>09 · Usos incorretos</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 420px repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+.intro { grid-row: 1 / 3; padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--areia); margin-bottom: 34px; }
+.intro h1 { font-size: 54px; margin-bottom: 26px; }
+.intro p { font-size: 20px; color: #D8D4CC; margin-bottom: 18px; }
+.intro .ok { margin-top: auto; padding: 22px; border-radius: 22px; background: #232120; }
+.intro .ok b { font-family: var(--titulo); font-size: 15px; letter-spacing: .18em; color: var(--areia); display: block; margin-bottom: 8px; }
+.intro .ok p { margin: 0; font-size: 18px; }
+.erro { display: flex; align-items: center; justify-content: center; background: var(--branco); border: 2px solid var(--linha); }
+.erro .rot { position: absolute; left: 24px; right: 24px; bottom: 20px; font-family: var(--titulo); font-weight: 700; font-size: 18px; display: flex; gap: 12px; align-items: center; }
+.erro .rot i { font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: #C0392B; color: #fff; display: grid; place-items: center; font-size: 17px; flex: none; }
+.erro img { width: 300px; }
+.tinta { width: 300px; height: 199px; -webkit-mask: url("../vetores/logo_vertical_preto.svg") center / contain no-repeat; }
+.erro img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco escuro intro">
+    <div class="secao"><b>09</b>Usos incorretos</div>
+    <h1>O que não fazer.</h1>
+    <p>O logo é sempre usado a partir dos arquivos oficiais, sem redesenhar, esticar ou enfeitar.</p>
+    <div class="ok"><b>NA DÚVIDA</b><p>Use o logo em preto sobre fundo claro ou em branco sobre fundo escuro, com a área de proteção livre.</p></div>
+  </section>
+  <section class="bloco erro"><img src="../vetores/logo_vertical_preto.svg" style="width:240px;transform:scaleX(1.5)" alt=""><div class="rot"><i>✕</i>Não distorcer nem esticar</div></section>
+  <section class="bloco erro"><img src="../vetores/logo_vertical_preto.svg" style="filter:invert(64%) sepia(72%) saturate(560%) hue-rotate(2deg) brightness(95%)" alt=""><div class="rot"><i>✕</i>Não trocar as cores do logo</div></section>
+  <section class="bloco erro"><img src="../vetores/logo_vertical_preto.svg" style="transform:rotate(-14deg)" alt=""><div class="rot"><i>✕</i>Não girar</div></section>
+  <section class="bloco erro"><img class="foto" src="img/louvor_palco.jpg" style="object-position:50% 35%" alt=""><img src="../vetores/logo_vertical_branco.svg" style="position:relative;width:280px" alt=""><div class="rot" style="background:#fff;padding:8px 10px;border-radius:12px"><i>✕</i>Não usar sobre fundo poluído</div></section>
+  <section class="bloco erro"><img src="../vetores/logo_vertical_preto.svg" style="filter:drop-shadow(0 0 16px #6A9C2C) drop-shadow(8px 10px 0 #D9A23B)" alt=""><div class="rot"><i>✕</i>Não aplicar sombra, brilho ou efeito</div></section>
+  <section class="bloco erro">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="../vetores/logo_horizontal_preto.svg" style="width:220px;clip-path:inset(0 0 0 27%);margin-left:-60px" alt="">
+      <img src="../vetores/simbolo_preto.svg" style="width:110px" alt="">
+    </div>
+    <div class="rot"><i>✕</i>Não reorganizar os elementos</div></section>
+</main>
+</body></html>

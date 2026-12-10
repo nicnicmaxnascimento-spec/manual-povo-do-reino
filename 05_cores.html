@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>05 · Cores</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 1fr 250px 250px; grid-template-rows: 300px 1fr; }
+.cab { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
+.cab .secao { margin-bottom: 20px; color: var(--cinza); }
+.cab h1 { font-size: 50px; margin-bottom: 18px; white-space: nowrap; }
+.cab h1 em { font-style: normal; color: #B27A45; }
+.cab p { font-size: 20px; color: #4A463F; max-width: 1060px; }
+.oficial { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.oficial img { width: 84px; }
+.oficial .nome { font-family: var(--titulo); font-weight: 700; font-size: 26px; margin-bottom: 4px; }
+.oficial .mono { font-size: 14px; opacity: .75; }
+
+.familias { grid-column: 1 / 4; display: grid; gap: 16px;
+  grid-template-columns: 1.55fr 1fr 1fr 1fr 1fr 1fr 1fr 1.3fr; grid-template-rows: 30px 1fr; }
+.grupo { font-family: var(--titulo); font-weight: 700; font-size: 15px; letter-spacing: .24em; color: var(--cinza); align-self: end; border-bottom: 2px solid var(--linha); padding-bottom: 8px; }
+.grupo span { font-weight: 400; letter-spacing: .04em; text-transform: none; font-size: 15px; margin-left: 8px; }
+.ancora { border-radius: 28px; overflow: hidden; display: grid; grid-template-rows: 1fr 76px 76px; }
+.ancora > div { padding: 18px 20px; font-family: var(--titulo); }
+.ancora .principal { display: flex; flex-direction: column; justify-content: space-between; }
+.ancora .nome { font-weight: 700; font-size: 22px; }
+.ancora .mono { font-size: 13px; line-height: 1.5; }
+.ancora .var { font-size: 14px; letter-spacing: .06em; display: flex; align-items: center; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro cab">
+    <div class="secao"><b>05</b>Cores</div>
+    <h1>Preto e branco são a marca. <em>O apoio muda.</em></h1>
+    <p>O logo aparece só em preto ou em branco. As cores de apoio são revistas todo ano, conforme a igreja é inspirada. De 2025 para cá, ganharam espaço o <strong>bege</strong> e os <strong>marrons</strong> e, depois, o <strong>verde</strong>. Esta é a paleta atual, não uma regra fixa.</p>
+  </section>
+  <section class="bloco escuro oficial">
+    <img src="../vetores/simbolo_branco.svg" alt="">
+    <div><div class="nome">Preto Reino</div><div class="mono" data-hex="#141414"></div></div>
+  </section>
+  <section class="bloco contorno oficial">
+    <img src="../vetores/simbolo_preto.svg" alt="">
+    <div><div class="nome">Branco</div><div class="mono" data-hex="#FFFFFF"></div></div>
+  </section>
+
+  <section class="familias" id="familias"></section>
+</main>
+<script>
+// [nome, principal, variação 1, variação 2, texto claro?]
+const TERRA = [
+  ['Bege', '#E9DCC8', '#D9C6A8', '#F8F5F0', 0],
+  ['Caramelo', '#B27A45', '#B58E63', '#C8A982', 1],
+  ['Café', '#3B2619', '#5C3D2A', '#24170F', 1],
+];
+const VERDES = [
+  ['Musgo', '#5F6B3E', '#4D5832', '#8A9466', 1],
+  ['Floresta', '#1E3A1F', '#2C5230', '#10230F', 1],
+  ['Folha', '#6A9C2C', '#568224', '#8FBD45', 1],
+  ['Broto', '#BFD86E', '#D7E8A2', '#EEF5D4', 0],
+];
+const DESTAQUE = [['Dourado', '#D9A23B', '#B8841F', '#EBC570', 0]];
+
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function cmyk([r, g, b]) {
+  const R = r / 255, G = g / 255, B = b / 255, K = 1 - Math.max(R, G, B);
+  if (K >= 1) return [0, 0, 0, 100];
+  return [(1 - R - K) / (1 - K), (1 - G - K) / (1 - K), (1 - B - K) / (1 - K), K].map(v => Math.round(v * 100));
+}
+const luz = (h) => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+function ficha(h) { const c = rgb(h); const k = h === '#141414' ? [0, 0, 0, 100] : cmyk(c); return `HEX ${h}<br>RGB ${c.join(' ')}<br>CMYK ${k.join(' ')}`; }
+document.querySelectorAll('[data-hex]').forEach(el => el.innerHTML = ficha(el.dataset.hex));
+
+const card = ([n, a, v1, v2]) => {
+  const t = (h) => luz(h) > 0.6 ? '#141414' : '#FFFFFF';
+  return `<div class="ancora">
+    <div class="principal" style="background:${a};color:${t(a)}"><div class="nome">${n}</div><div class="mono">${ficha(a)}</div></div>
+    <div class="var" style="background:${v1};color:${t(v1)}">${v1}</div>
+    <div class="var" style="background:${v2};color:${t(v2)}">${v2}</div></div>`;
+};
+document.getElementById('familias').innerHTML =
+  `<div class="grupo" style="grid-column:1/4">TONS DE TERRA<span>os mais usados hoje</span></div>
+   <div class="grupo" style="grid-column:4/8">VERDES<span>ganhando espaço</span></div>
+   <div class="grupo" style="grid-column:8/9">DESTAQUE</div>` +
+  [...TERRA, ...VERDES, ...DESTAQUE].map(card).join('');
+
+// no site, clicar numa cor copia o código (no PDF não faz nada)
+const aviso = document.createElement('div');
+aviso.style.cssText = 'position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#141414;color:#fff;font:700 22px/1 var(--titulo);padding:18px 26px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9';
+document.body.append(aviso);
+document.querySelectorAll('.ancora > div, .oficial').forEach((el) => {
+  const hex = (el.querySelector('[data-hex]') || {}).dataset?.hex || (el.textContent.match(/#[0-9A-F]{6}/i) || [])[0];
+  if (!hex) return;
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(hex); aviso.textContent = `${hex} copiado`; }
+    catch { aviso.textContent = hex; }
+    aviso.style.opacity = 1; clearTimeout(aviso.t); aviso.t = setTimeout(() => aviso.style.opacity = 0, 1500);
+  });
+});
+</script>
+</body></html>

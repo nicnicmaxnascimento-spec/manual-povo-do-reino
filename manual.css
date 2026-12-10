@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,500&family=Questrial&display=block');
+
+:root {
+  --preto: #141414;
+  --branco: #FFFFFF;
+  --nevoa: #F1EFEA;
+  --linha: #D9D5CC;
+  --cinza: #6E6A63;
+  --cafe: #3B2619;
+  --cacau: #5C3D2A;
+  --caramelo: #B58E63;
+  --areia: #C8A982;
+  --bege: #E9DCC8;
+  --offwhite: #F8F5F0;
+  --musgo: #5F6B3E;
+  --musgo-claro: #8A9466;
+  /* verdes (paleta atual, revista todo ano) */
+  --floresta: #1E3A1F;
+  --vida: #6A9C2C;
+  --vida-escuro: #568224;
+  --broto: #BFD86E;
+  /* destaque */
+  --dourado: #D9A23B;
+  --dourado-claro: #EBC570;
+  --r: 36px;
+  --titulo: 'Century Gothic', 'Questrial', sans-serif;
+  --texto: 'Lora', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--branco); color: var(--preto); }
+body { font-family: var(--texto); -webkit-font-smoothing: antialiased; }
+.pagina { position: relative; width: 1920px; height: 1080px; padding: 56px; display: grid; gap: 24px; }
+.bloco { border-radius: var(--r); position: relative; overflow: hidden; }
+.escuro { background: var(--preto); color: var(--branco); }
+.claro { background: var(--nevoa); }
+.contorno { background: var(--branco); border: 2px solid var(--linha); }
+
+.secao { font-family: var(--titulo); font-weight: 700; font-size: 18px; letter-spacing: .22em; text-transform: uppercase; }
+.secao b { display: inline-block; min-width: 44px; }
+h1 { font-family: var(--titulo); font-weight: 700; font-size: 68px; line-height: 1.04; letter-spacing: -.01em; }
+h2 { font-family: var(--titulo); font-weight: 700; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; }
+p { font-size: 24px; line-height: 1.55; text-wrap: pretty; }
+.mono { font-family: var(--titulo); font-size: 17px; letter-spacing: .06em; line-height: 1.6; }
+
+/* No site: os blocos reagem ao mouse. No PDF nada disso aparece. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bloco, .ancora, .deg { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, filter .3s; }
+  .bloco:hover { transform: translateY(-5px); box-shadow: 0 22px 46px rgba(20,20,20,.13); }
+  .ancora, .deg { cursor: pointer; position: relative; }
+  .ancora:hover, .deg:hover { transform: scale(1.06); box-shadow: 0 28px 56px rgba(20,20,20,.25); z-index: 3; }
+  .familias:hover .ancora:not(:hover), .pagina:has(.deg:hover) .deg:not(:hover) { filter: saturate(.75) brightness(.96); }
+  .ancora > div { transition: padding .25s; }
+  .ancora > div:hover { padding-left: 28px; }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>02 · O Símbolo</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 1060px 1fr; }
+.palco { display: block; }
+.palco svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rot { font-family: var(--titulo); }
+.rot-t { font-weight: 700; font-size: 19px; letter-spacing: .14em; fill: var(--preto); }
+.rot-d { font-family: var(--texto); font-size: 19px; fill: var(--cinza); }
+.texto { padding: 64px 64px 56px; display: flex; flex-direction: column; }
+.texto .secao { color: var(--areia); margin-bottom: 40px; }
+.texto h1 { margin-bottom: 36px; }
+.texto p { color: #D8D4CC; margin-bottom: 22px; font-size: 23px; }
+.texto p strong { color: var(--branco); font-weight: 600; }
+.versiculo { margin-top: auto; padding-top: 34px; border-top: 2px solid #34312C; }
+.versiculo q { display: block; font-style: italic; font-size: 33px; line-height: 1.38; color: var(--branco); quotes: none; }
+.versiculo cite { display: block; margin-top: 18px; font-style: normal; font-family: var(--titulo); font-size: 17px; letter-spacing: .2em; color: var(--areia); }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro palco">
+    <!-- px do bloco (1060x968). Símbolo: 500 px, unidade u -> 280 + (u-17)*1.073 -->
+    <svg viewBox="0 0 1060 968">
+      <image href="../vetores/simbolo_preto.svg" x="280" y="234" width="500" height="500"/>
+      <g fill="none" stroke="#141414" stroke-width="2">
+        <!-- espinho de cima (112°, r 208) -->
+        <polyline points="446,277 446,180 64,180"/>
+        <circle cx="446" cy="277" r="7" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+        <!-- anel, lado esquerdo (200°) -->
+        <polyline points="357,547 64,547"/>
+        <circle cx="357" cy="547" r="7" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+        <!-- coroa da vida -->
+        <polyline points="530,441 996,441"/>
+        <circle cx="530" cy="441" r="7" fill="#FFFFFF" stroke="#141414" stroke-width="3"/>
+      </g>
+      <g class="rot">
+        <text class="rot-t" x="64" y="160">OS ESPINHOS</text>
+        <text class="rot-d" x="64" y="216">O esplendor de uma coroa</text>
+        <text class="rot-d" x="64" y="242">de glória.</text>
+
+        <text class="rot-t" x="64" y="527">COROA DE ESPINHOS</text>
+        <text class="rot-d" x="64" y="583">O sacrifício e a graça</text>
+        <text class="rot-d" x="64" y="609">de Jesus na cruz.</text>
+
+        <text class="rot-t" x="800" y="421">COROA DA VIDA</text>
+        <text class="rot-d" x="800" y="477">O Rei ressurreto e o</text>
+        <text class="rot-d" x="800" y="503">Reino eterno, invicto</text>
+        <text class="rot-d" x="800" y="529">e soberano.</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="bloco escuro texto">
+    <div class="secao"><b>02</b>O Símbolo</div>
+    <h1>Servimos ao Rei e ao seu Reino.</h1>
+    <p>A <strong>coroa de espinhos</strong> envolve a <strong>coroa da vida</strong>. Jesus usou a primeira na cruz, mostrando o seu sacrifício e a sua graça. Ressurreto, usa a segunda: um Reino eterno, invicto e soberano.</p>
+    <p>Os espinhos também lembram o esplendor de uma coroa de glória. O sacrifício foi a glória de Deus sobre nós.</p>
+    <div class="versiculo">
+      <q>“Onde está, ó morte, a tua vitória? Onde está, ó morte, o teu aguilhão?”</q>
+      <cite>1 CORÍNTIOS 15:55</cite>
+    </div>
+  </section>
+</main>
+</body></html>

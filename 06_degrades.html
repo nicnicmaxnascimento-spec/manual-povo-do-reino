@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>06 · Degradês</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: repeat(3, 1fr); grid-template-rows: 250px 1fr 1fr; }
+.cab { grid-column: 1 / 3; padding: 36px 48px; display: flex; flex-direction: column; justify-content: center; }
+.cab .secao { margin-bottom: 18px; color: var(--cinza); }
+.cab h1 { font-size: 50px; margin-bottom: 14px; }
+.cab h1 em { font-style: normal; color: #B27A45; }
+.cab p { font-size: 20px; color: #4A463F; max-width: 1080px; }
+.regras { padding: 30px 36px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.regras div { font-family: var(--titulo); font-size: 18px; line-height: 1.35; display: flex; gap: 14px; }
+.regras b { color: #C8A982; min-width: 28px; }
+.deg { border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; color: var(--preto); position: relative; }
+.deg.esc { color: #fff; }
+.deg .topo { display: flex; justify-content: space-between; align-items: flex-start; }
+.deg .topo img { width: 50px; }
+.deg .tipo { font-family: var(--titulo); font-weight: 700; font-size: 13px; letter-spacing: .16em; opacity: .8; }
+.deg .nome { font-family: var(--titulo); font-weight: 700; font-size: 34px; line-height: 1.05; margin-bottom: 12px; }
+.deg .cod { font-family: var(--titulo); font-size: 15px; letter-spacing: .05em; line-height: 1.6; }
+.deg .cod i { font-style: normal; display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
+.deg .copiado { position: absolute; right: 22px; bottom: 22px; font: 700 13px/1 var(--titulo); letter-spacing: .08em; background: var(--preto); color: #fff; padding: 9px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; }
+.deg.esc .copiado { background: #fff; color: var(--preto); }
+.deg.ok .copiado { opacity: 1; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro cab">
+    <div class="secao"><b>06</b>Degradês</div>
+    <h1>Um lado só. <em>Claro ou escuro.</em></h1>
+    <p>O degradê anda entre cores vizinhas da paleta, sem cruzar do claro para o escuro. No claro, a letra é preta; no escuro, branca. O Caramelo fica no meio, então entra só como ponta, longe do texto. Os códigos abaixo funcionam direto no Canva.</p>
+  </section>
+  <section class="bloco escuro regras">
+    <div><b>01</b>Só cores da paleta nas duas pontas</div>
+    <div><b>02</b>Claros com claros, escuros com escuros</div>
+    <div><b>03</b>Uma direção, na diagonal</div>
+    <div><b>04</b>A letra fica na parte mais calma</div>
+    <div><b>05</b>Logo sempre liso, preto ou branco</div>
+  </section>
+  <div id="lista" style="display:contents"></div>
+</main>
+<script>
+// [nome, exemplo, cores (do canto de cima para o de baixo), escuro?]
+const DEG = [
+  ['Areia → Bege', 'CLARO · LETRA PRETA', ['#C8A982', '#E9DCC8'], 0],
+  ['Dourado → Bege', 'CLARO · LETRA PRETA', ['#D9A23B', '#E9DCC8'], 0],
+  ['Caramelo no canto', 'CLARO · LETRA PRETA', ['#B27A45', '#C8A982', '#E9DCC8'], 0],
+  ['Marrom → Café', 'ESCURO · LETRA BRANCA', ['#5C3D2A', '#3B2619'], 1],
+  ['Caramelo no canto', 'ESCURO · LETRA BRANCA', ['#B27A45', '#5C3D2A', '#3B2619'], 1],
+  ['Musgo → Floresta', 'ESCURO · LETRA BRANCA', ['#5F6B3E', '#1E3A1F'], 1],
+];
+const fundo = (c) => c.length === 2 ? `linear-gradient(200deg, ${c[0]}, ${c[1]} 72%)` : `linear-gradient(200deg, ${c[0]}, ${c[1]} 48%, ${c[2]} 90%)`;
+const pos = (c) => c.length === 2 ? ['início', 'fim'] : ['canto', 'meio', 'fim'];
+document.getElementById('lista').innerHTML = DEG.map(([n, t, c, e]) => `
+  <section class="deg${e ? ' esc' : ''}" style="background:${fundo(c)}" data-cod="${c.join(' ')}">
+    <div class="topo"><img src="../vetores/simbolo_${e ? 'branco' : 'preto'}.svg" alt=""><div class="tipo">${t}</div></div>
+    <div><div class="nome">${n}</div>
+      <div class="cod">${c.map((h, i) => `<i style="background:${h}"></i>${pos(c)[i]} ${h}`).join('&nbsp;&nbsp;&nbsp;')}</div></div>
+    <span class="copiado">CÓDIGOS COPIADOS</span>
+  </section>`).join('');
+// no site, clicar copia os códigos (no PDF não faz nada)
+document.querySelectorAll('.deg').forEach((d) => d.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(d.dataset.cod); d.classList.add('ok'); setTimeout(() => d.classList.remove('ok'), 1600); } catch {}
+}));
+</script>
+</body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>08 · Grafismos</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 400px repeat(3, 1fr); }
+.intro { padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--areia); margin-bottom: 34px; }
+.intro h1 { font-size: 52px; margin-bottom: 26px; }
+.intro p { font-size: 20px; color: #D8D4CC; margin-bottom: 16px; }
+.intro ol { margin-top: auto; list-style: none; font-family: var(--titulo); font-size: 16px; letter-spacing: .08em; line-height: 2.1; color: #A8A39A; }
+.intro ol b { color: var(--dourado); margin-right: 10px; }
+.tile { color: var(--branco); }
+.tag { position: absolute; left: 30px; bottom: 28px; right: 30px; font-family: var(--titulo); z-index: 3; }
+.tag b { display: block; font-size: 21px; letter-spacing: .04em; margin-bottom: 4px; }
+.tag span { font-family: var(--texto); font-size: 16px; opacity: .85; }
+
+/* 01 anel recortado sobre foto */
+.t1 img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; }
+.t1::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,0) 55%, rgba(20,20,20,.9) 100%); }
+.t1 .anel { position: absolute; width: 640px; right: -420px; bottom: -150px; opacity: .92; z-index: 2; }
+.t1 .tag { right: 120px; }
+.t1 .tag b { white-space: nowrap; }
+.t1 .tag span { display: block; max-width: 220px; }
+
+/* 02 coroa marcadora */
+.t2 { background: var(--bege); color: var(--preto); }
+.t2 .tit { position: absolute; left: 36px; top: 44px; font-family: var(--titulo); }
+.t2 .tit small { display: block; font-size: 15px; letter-spacing: .3em; color: #6E5A44; margin-bottom: 8px; }
+.t2 .tit strong { font-size: 40px; font-weight: 700; }
+.t2 ul { list-style: none; position: absolute; left: 36px; right: 34px; top: 170px; }
+.t2 li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; padding: 26px 0; border-bottom: 1px solid #D3C2A6; }
+.t2 li img { width: 32px; }
+.t2 li .d { font-family: var(--titulo); font-weight: 700; font-size: 21px; }
+.t2 li .d small { display: block; font-family: var(--texto); font-weight: 400; font-size: 16px; color: #6E5A44; }
+.t2 li .h { font-family: var(--titulo); font-weight: 700; font-size: 24px; color: var(--cafe); }
+
+/* 03 padrão de coroas */
+.t3 { background: var(--musgo); }
+.t3 .padrao { position: absolute; inset: -20px; background: #536035;
+  -webkit-mask: url("../vetores/coroa_preta.svg") 0 0 / 64px 47px space; }
+.t3 .destaque { position: absolute; width: 150px; left: 50%; top: 44%; transform: translate(-50%, -50%); }
+.t3 .tag { background: var(--musgo); padding: 14px 16px 16px; border-radius: 16px; left: 18px; right: 18px; bottom: 18px; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco escuro intro">
+    <div class="secao"><b>08</b>Grafismos</div>
+    <h1>Tudo nasce do símbolo.</h1>
+    <p>Poucos elementos, sempre tirados da própria marca: o símbolo inteiro e a coroa da vida.</p>
+    <p>Use um grafismo por peça. Ele acompanha a mensagem, nunca disputa com ela.</p>
+    <ol>
+      <li><b>01</b>Coroa recortada</li>
+      <li><b>02</b>Coroa marcadora</li>
+      <li><b>03</b>Padrão de coroas</li>
+    </ol>
+  </section>
+
+  <section class="bloco tile t1">
+    <img class="foto" src="img/ministro_terno_cinza.jpg" alt="">
+    <img class="anel" src="../vetores/simbolo_branco.svg" alt="">
+    <div class="tag"><b>01 Coroa recortada</b><span>O símbolo grande, cortado pela borda, sobre foto.</span></div>
+  </section>
+
+  <section class="bloco tile t2">
+    <div class="tit"><small>AGENDA DA SEMANA</small><strong>Programação</strong></div>
+    <ul>
+      <li><img src="../vetores/coroa_preta.svg" alt=""><div class="d">Domingo<small>Culto da Família</small></div><div class="h">18h</div></li>
+      <li><img src="../vetores/coroa_preta.svg" alt=""><div class="d">Quarta<small>Culto da Palavra</small></div><div class="h">20h</div></li>
+      <li><img src="../vetores/coroa_preta.svg" alt=""><div class="d">Sábado<small>Jovens</small></div><div class="h">19h30</div></li>
+    </ul>
+    <div class="tag"><b>02 Coroa marcadora</b><span>Agendas, listas, tópicos de apostila.</span></div>
+  </section>
+
+  <section class="bloco tile t3">
+    <div class="padrao"></div>
+    <img class="destaque" src="../vetores/coroa_branca.svg" alt="">
+    <div class="tag"><b>03 Padrão de coroas</b><span>Tom sobre tom: fundos, estampas, verso de cartão.</span></div>
+  </section>
+</main>
+</body></html>

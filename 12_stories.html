@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>12 · Stories e fachada</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 1fr 470px; grid-template-rows: 1fr; }
+.palco { padding: 40px 44px; }
+.palco .secao { color: var(--cinza); }
+.palco h1 { font-size: 46px; margin: 14px 0 10px; }
+.palco > p { font-size: 19px; color: #4A463F; max-width: 1180px; }
+.fila { position: absolute; left: 44px; right: 44px; top: 250px; display: flex; gap: 40px; align-items: flex-start; }
+
+/* story 1080x1920 -> 324x576 (fator 0,3) */
+.st { position: relative; width: 324px; height: 576px; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(20,20,20,.18); background: #222; flex: none; }
+.st .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.st .topo { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, rgba(20,20,20,.45), rgba(20,20,20,0)); }
+.st .rot { position: absolute; top: 22px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-family: var(--titulo); font-weight: 700; font-size: 7px; letter-spacing: .14em; color: #fff; }
+.st .vel { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(180deg, rgba(241,239,234,0) 0%, rgba(241,239,234,.5) 60%, rgba(241,239,234,.72) 100%); }
+.st .titulo { position: absolute; left: 20px; right: 0; bottom: 50px; font-family: var(--titulo); font-weight: 700; font-size: 34px; line-height: .98; letter-spacing: .01em; color: #fff; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+.st .titulo i { flex: 1; height: 1.5px; background: rgba(255,255,255,.9); }
+.st .arroba { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-family: var(--titulo); font-size: 7px; letter-spacing: .14em; color: rgba(255,255,255,.85); }
+
+.anota { width: 324px; margin-top: 18px; font-family: var(--titulo); font-weight: 700; font-size: 14px; letter-spacing: .18em; color: var(--cinza); }
+
+.spec { width: 330px; flex: none; padding-top: 4px; }
+.spec div { border-top: 1px solid var(--linha); padding: 14px 0 16px; }
+.spec b { display: block; font-family: var(--titulo); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; }
+.spec span { font-family: var(--texto); font-size: 16px; line-height: 1.45; color: #4A463F; }
+
+.fach { padding: 0; background: var(--preto); }
+.fach img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 62%; transform: scale(1.35); transform-origin: 78% 64%; }
+.fach .tag { position: absolute; left: 24px; right: 24px; bottom: 24px; background: var(--preto); color: #fff; border-radius: 20px; padding: 20px 22px; }
+.fach .tag b { display: block; font-family: var(--titulo); font-size: 15px; letter-spacing: .2em; color: var(--areia); margin-bottom: 6px; }
+.fach .tag span { font-family: var(--texto); font-size: 17px; line-height: 1.45; color: #D8D4CC; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro palco">
+    <div class="secao"><b>12</b>Stories</div>
+    <h1>O modelo dos stories.</h1>
+    <p>É o padrão que a igreja já usa. A foto ocupa a tela, o nome do culto fica pequeno no topo e o assunto aparece grande no rodapé, sobre um véu claro.</p>
+
+    <div class="fila">
+      <div>
+        <div class="st">
+          <img class="foto" src="img/louvor_palco.jpg" style="object-position:55% 50%" alt="">
+          <div class="topo"></div><div class="rot"><span>CULTO DE CELEBRAÇÃO</span><span>//</span><span>CULTO DE DOMINGO</span></div>
+          <div class="vel"></div>
+          <div class="titulo">Bem-<br>vindos!<i></i></div>
+          <div class="arroba">@CCPOVODOREINO</div>
+        </div>
+        <div class="anota">ABERTURA</div>
+      </div>
+      <div>
+        <div class="st">
+          <img class="foto" src="img/ministro_close.jpg" style="object-position:40% 30%" alt="">
+          <div class="topo"></div><div class="rot"><span>CULTO DE CELEBRAÇÃO</span><span>//</span><span>CULTO DE DOMINGO</span></div>
+          <div class="vel"></div>
+          <div class="titulo"><i></i>Louvor<i></i></div>
+          <div class="arroba">@CCPOVODOREINO</div>
+        </div>
+        <div class="anota">MOMENTO DO CULTO</div>
+      </div>
+      <div class="spec">
+        <div><b>Topo</b><span>Nome do culto em letras bem pequenas, caixa-alta, separado por duas barras.</span></div>
+        <div><b>Véu</b><span>Degradê claro subindo do rodapé até a metade da tela. Não cobre o rosto.</span></div>
+        <div><b>Título</b><span>Century Gothic Bold, caixa-alta, em branco. Uma ou duas palavras: Louvor, Palavra, Oração, Bem-vindos.</span></div>
+        <div><b>Linha</b><span>Traço fino ao lado do título, até a borda.</span></div>
+        <div><b>Assinatura</b><span>@ccpovodoreino pequeno e centralizado. O logo já está no avatar.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco fach">
+    <img src="img/fachada.png" alt="">
+    <div class="tag"><b>FACHADA</b><span>Lona preta com o logo branco no centro e, embaixo, horários e redes. É a aplicação mais vista da marca.</span></div>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>07 · Tipografia</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 1fr 1fr 700px; grid-template-rows: 1fr 1fr; }
+.fonte { padding: 44px 48px; display: flex; flex-direction: column; }
+.fonte .secao { color: var(--cinza); font-size: 16px; margin-bottom: 14px; }
+.fonte .aa { font-size: 300px; line-height: .9; margin: 10px 0 0; }
+.fonte .amostra { margin: auto 0 34px; font-size: 40px; line-height: 1.15; }
+.f1 .amostra { font-family: var(--titulo); font-weight: 700; }
+.f2 .amostra { font-family: var(--texto); font-style: italic; font-size: 34px; line-height: 1.3; }
+.fonte .fam { font-size: 44px; margin-bottom: 8px; }
+.fonte .pesos { font-size: 24px; line-height: 1.5; }
+.f1 { grid-row: 1 / 3; background: var(--branco); color: var(--preto); border: 2px solid var(--linha); }
+.f1 .secao { color: var(--cinza); }
+.f1 .aa, .f1 .fam, .f1 .pesos { font-family: var(--titulo); }
+.f1 .aa, .f1 .fam { font-weight: 700; }
+.f2 { grid-row: 1 / 3; }
+.f2 .aa, .f2 .fam, .f2 .pesos { font-family: var(--texto); }
+.f2 .aa { font-style: italic; font-weight: 500; }
+.hier { grid-row: 1 / 3; padding: 44px 52px; display: flex; flex-direction: column; }
+.hier .secao { color: var(--areia); margin-bottom: 34px; }
+.hier .nivel { flex: 1; align-content: center; }
+.nivel { padding: 18px 0; border-top: 1px solid #34312C; display: grid; grid-template-columns: 1fr 190px; gap: 16px; align-items: baseline; }
+.nivel .ex { color: var(--branco); }
+.nivel .spec { font-family: var(--titulo); font-size: 14px; letter-spacing: .06em; color: #A8A39A; line-height: 1.5; text-align: right; }
+.n1 .ex { font-family: var(--titulo); font-weight: 700; font-size: 54px; line-height: 1; }
+.n2 .ex { font-family: var(--titulo); font-size: 22px; letter-spacing: .3em; }
+.n3 .ex { font-family: var(--texto); font-size: 22px; line-height: 1.5; color: #D8D4CC; }
+.n4 .ex { font-family: var(--texto); font-style: italic; font-size: 30px; line-height: 1.35; }
+.n4 .ex small { display: block; font-family: var(--titulo); font-style: normal; font-size: 14px; letter-spacing: .22em; color: var(--dourado); margin-top: 10px; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco fonte f1">
+    <div class="secao"><b>07</b>Títulos e logotipo</div>
+    <div class="aa">Aa</div>
+    <div class="amostra">Servimos ao Rei<br>e ao seu Reino.</div>
+    <div class="fam">Century Gothic</div>
+    <div class="pesos"><b>Bold</b>: títulos e chamadas<br>Regular: subtítulos em caixa-alta espaçada</div>
+  </section>
+  <section class="bloco claro fonte f2">
+    <div class="secao">Textos e versículos</div>
+    <div class="aa">Aa</div>
+    <div class="amostra">Tragada foi a morte<br>pela vitória.</div>
+    <div class="fam">Lora</div>
+    <div class="pesos">Regular: textos e apostilas<br><i>Itálico</i>: versículos e citações<br><b>SemiBold</b>: destaques no texto</div>
+  </section>
+  <section class="bloco escuro hier">
+    <div class="secao"><b></b>Hierarquia num post</div>
+    <div class="nivel n2"><div class="ex">CULTO DA FAMÍLIA</div><div class="spec">SUBTÍTULO<br>Regular · caixa-alta<br>espaço 0,3</div></div>
+    <div class="nivel n1"><div class="ex">O meu Redentor vive</div><div class="spec">TÍTULO<br>Bold · até 6 palavras</div></div>
+    <div class="nivel n3"><div class="ex">Venha celebrar a ressurreição com a sua família. Domingo, às 18h. Tem lugar para você.</div><div class="spec">TEXTO<br>Lora Regular<br>até 3 linhas</div></div>
+    <div class="nivel n4"><div class="ex">“Porque eu sei que o meu Redentor vive.”<small>JÓ 19:25</small></div><div class="spec">VERSÍCULO<br>Lora Itálico<br>+ referência</div></div>
+  </section>
+</main>
+</body></html>

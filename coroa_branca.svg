@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="119 156 262 191">
+  <defs><mask id="coroa" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="500">
+    <rect width="500" height="500" fill="#fff"/>
+    <path fill="#000" d="M168,313 a88,28 0 1,0 176,0 a88,28 0 1,0 -176,0 Z"/>
+    <path fill="#fff" d="M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z"/>
+    <path fill="#000" d="M210,301 a60,13 0 1,0 120,0 a60,13 0 1,0 -120,0 Z"/>
+  </mask></defs>
+  <g fill="#FFFFFF" mask="url(#coroa)"><path d="M121,199 L190,222 L250,158 L310,222 L379,199 L346,313 L167,313 Z"/><path d="M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z"/></g>
+</svg>

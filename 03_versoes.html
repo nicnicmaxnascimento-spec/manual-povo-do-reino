@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>03 · Versões</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 420px 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.intro { grid-row: 1 / 3; padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--cinza); margin-bottom: 34px; }
+.intro h1 { font-size: 54px; margin-bottom: 26px; }
+.intro p { font-size: 20px; color: #4A463F; margin-bottom: 18px; }
+.intro dl { margin-top: auto; font-size: 18px; line-height: 1.45; }
+.intro dt { font-family: var(--titulo); font-weight: 700; font-size: 16px; letter-spacing: .16em; margin-top: 16px; }
+.intro dd { color: #4A463F; }
+.v { display: flex; align-items: center; justify-content: center; }
+.v img { display: block; }
+.v .rot { position: absolute; left: 26px; bottom: 22px; font-family: var(--titulo); font-weight: 700; font-size: 15px; letter-spacing: .18em; }
+.principal { grid-column: 2 / 4; }
+.principal img { width: 440px; margin-bottom: 20px; }
+.v img[style*="width:420px"] { width: 340px !important; }
+.v img[style*="width:330px"] { width: 280px !important; }
+.claro-txt .rot { color: var(--cinza); }
+.escuro-txt .rot { color: #CFCAC1; }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco claro intro">
+    <div class="secao"><b>03</b>Versões</div>
+    <h1>Uma marca, três formas.</h1>
+    <p>A versão vertical é a principal. As outras existem para os espaços onde ela não cabe bem.</p>
+    <p>Sempre em preto sobre fundo claro ou em branco sobre fundo escuro, incluindo as cores da paleta.</p>
+    <dl>
+      <dt>VERTICAL</dt><dd>Posts, capas, apostilas, camisetas.</dd>
+      <dt>HORIZONTAL</dt><dd>Site, faixas, cabeçalhos, assinaturas de e-mail.</dd>
+      <dt>SÍMBOLO</dt><dd>Avatar das redes, ícone do site, bordados, carimbos.</dd>
+    </dl>
+  </section>
+  <section class="bloco contorno v principal claro-txt"><img src="../vetores/logo_vertical_preto.svg" alt=""><div class="rot">VERTICAL · PRINCIPAL</div></section>
+  <section class="bloco escuro v escuro-txt"><img src="../vetores/logo_vertical_branco.svg" style="width:330px" alt=""><div class="rot">VERTICAL · NEGATIVO</div></section>
+  <section class="bloco contorno v claro-txt"><img src="../vetores/logo_horizontal_preto.svg" style="width:420px" alt=""><div class="rot">HORIZONTAL</div></section>
+  <section class="bloco escuro v escuro-txt"><img src="../vetores/logo_horizontal_branco.svg" style="width:420px" alt=""><div class="rot">HORIZONTAL · NEGATIVO</div></section>
+  <section class="bloco claro v claro-txt"><img src="../vetores/simbolo_preto.svg" style="width:190px" alt=""><div class="rot">SÍMBOLO</div></section>
+</main>
+</body></html>
