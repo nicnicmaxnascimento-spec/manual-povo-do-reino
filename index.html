@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual da Marca · Povo do Reino</title>
+<meta name="description" content="Manual de identidade visual da Comunidade Cristã Povo do Reino: símbolo, cores, tipografia, grafismos, ícones e arquivos oficiais da marca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Questrial&display=swap">
+<style>
+/* VOICE: sereno e firme, como o manual impresso
+   IDEA: o próprio brand book encadernado, aberto página por página
+   PICTURE: a coroa recortada pela borda no topo, depois as páginas reais do manual
+   COLOUR and TYPE: preto Reino e branco; bege de apoio; Century Gothic (Questrial) + Lora
+   LAYOUT: barra fixa com o botão do PDF, índice em linha, páginas 16:9 empilhadas, arquivos no fim */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#141414);--ink:light-dark(#141414,#F1EFEA);--sub:light-dark(#6E6A63,#A8A39A);
+  --nevoa:light-dark(#F1EFEA,#1E1D1B);--linha:light-dark(#D9D5CC,#34312C);--bege:#E9DCC8;--preto:#141414;
+  --titulo:'Century Gothic','Questrial',sans-serif;--texto:'Lora',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--texto);overflow-x:clip}
+a{color:inherit}
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha)}
+.barra .in{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.marca img{width:36px;height:36px}
+.marca b{font:700 15px/1.2 var(--titulo);letter-spacing:.04em}
+.marca span{display:block;font:400 13px/1.2 var(--titulo);color:var(--sub)}
+.btn{font:700 15px/1 var(--titulo);border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 22px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
+.btn:focus-visible,.idx a:focus-visible,.arq button:focus-visible{outline:3px solid #B27A45;outline-offset:3px}
+.btn[disabled]{opacity:.55;cursor:progress}
+.idx{display:flex;gap:6px;overflow-x:auto;max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;scrollbar-width:none}
+.idx a{flex:none;text-decoration:none;font:400 14px/1 var(--titulo);padding:10px 14px;border-radius:999px;color:var(--sub);border:1px solid transparent}
+.idx a:hover{color:var(--ink);border-color:var(--linha)}
+.idx a.on{color:var(--ink);border-color:var(--ink)}
+
+.abre{background:var(--preto);color:#fff;position:relative;overflow:hidden}
+.abre .in{max-width:1320px;margin:0 auto;padding:clamp(48px,8vw,110px) max(4vw,16px);position:relative;z-index:1}
+.abre .anel{position:absolute;width:clamp(420px,52vw,760px);aspect-ratio:1;right:clamp(-300px,-14vw,-120px);top:50%;transform:translateY(-50%);opacity:.9;pointer-events:none}
+.abre .anel img{position:absolute;inset:0;width:100%;height:100%}
+/* os espinhos giram sem parar, devagar; a coroa fica parada */
+#espinhos{animation:girar 60s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#espinhos{animation:none}}
+.abre small{font:700 14px/1 var(--titulo);letter-spacing:.2em;color:#C8A982}
+.abre h1{font:700 clamp(36px,6vw,64px)/1.04 var(--titulo);margin:18px 0 18px;max-width:11ch;text-wrap:balance}
+.abre p{font-size:clamp(17px,1.6vw,20px);color:#D8D4CC;max-width:46ch;margin:0 0 28px}
+.abre .acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.abre .btn{background:#fff;color:var(--preto)}
+.abre .ver{font:400 14px/1.4 var(--titulo);color:#8A867E}
+.aviso{font:400 14px/1.4 var(--titulo);color:#C8A982;min-height:20px;margin-top:12px}
+
+.paginas{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;gap:clamp(36px,5vw,64px)}
+.pg h2{font:700 15px/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:0 0 14px;display:flex;gap:14px}
+.pg h2 b{color:var(--ink)}
+.quadro{position:relative;width:100%;aspect-ratio:16/9;border-radius:clamp(10px,1.4vw,18px);overflow:hidden;background:var(--nevoa);box-shadow:0 1px 0 var(--linha),0 18px 40px rgba(20,20,20,.10)}
+.quadro img{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff}
+
+.arquivos{background:var(--nevoa)}
+.arquivos .in{max-width:1320px;margin:0 auto;padding:clamp(40px,6vw,80px) max(4vw,16px)}
+.arquivos h3{font:700 clamp(28px,3.4vw,40px)/1.05 var(--titulo);margin:0 0 10px}
+.arquivos p{margin:0 0 28px;color:var(--sub);max-width:60ch}
+.arq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.arq button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--linha);border-radius:18px;padding:16px;cursor:pointer;min-height:44px;font:400 14px/1.3 var(--titulo)}
+.arq button:hover{border-color:var(--ink)}
+.arq .vis{width:100%;aspect-ratio:3/2;border-radius:12px;position:relative;overflow:hidden;background:#fff}
+.arq .vis.esc{background:var(--preto)}
+.arq .vis .l{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .25s,background-color .25s}
+.arq .vis .l img{max-width:70%;max-height:64%}
+.arq .vis .b{opacity:0}
+.arq button:hover .vis .a,.arq button:focus-visible .vis .a{opacity:0}
+.arq button:hover .vis .b,.arq button:focus-visible .vis .b{opacity:1}
+.arq .vis .dica{position:absolute;right:8px;bottom:6px;font:400 11px/1 var(--titulo);color:#8A867E;opacity:0;transition:opacity .25s}
+.arq button:hover .dica{opacity:1}
+
+/* barra de leitura */
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+
+/* páginas: levantam no hover, abrem em tela cheia */
+.quadro{transition:transform .3s ease,box-shadow .3s ease;cursor:zoom-in}
+.quadro:hover{box-shadow:0 1px 0 var(--linha),0 24px 50px rgba(20,20,20,.14)}
+.quadro .abrir{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in;border-radius:inherit}
+.quadro .abrir:focus-visible{outline:3px solid #B27A45;outline-offset:-3px}
+.quadro .selo{position:absolute;z-index:3;right:14px;top:14px;font:700 12px/1 var(--titulo);letter-spacing:.08em;background:rgba(20,20,20,.82);color:#fff;padding:10px 14px;min-height:36px;border:0;border-radius:999px;opacity:0;transition:opacity .25s;cursor:zoom-in}
+.quadro .selo:focus-visible{opacity:1;outline:3px solid #B27A45;outline-offset:2px}
+/* página viva: carrega a página de verdade por cima da imagem enquanto o mouse está nela */
+.quadro .vivo{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;opacity:0;transition:opacity .25s;z-index:1;background:transparent}
+.quadro .vivo.ok{opacity:1}
+.quadro.vivo-on{cursor:default}
+.quadro.vivo-on .abrir{display:none}
+.quadro:hover .selo{opacity:1}
+
+.tela{position:fixed;inset:0;z-index:20;background:rgba(14,14,14,.94);display:none;flex-direction:column}
+.tela.on{display:flex}
+.tela .topo{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);color:#fff;font:700 14px/1 var(--titulo);letter-spacing:.12em}
+.tela .topo span{margin-right:auto}
+.tela .palco{flex:1;position:relative;display:grid;place-items:center;padding:0 max(3vw,14px) max(3vw,14px)}
+.tela .folha{max-width:100%;max-height:calc(100dvh - 92px);width:auto;height:auto;border-radius:14px;background:#fff;display:block;object-fit:contain}
+
+.redondo{width:44px;height:44px;border-radius:50%;border:1px solid #4A463F;background:transparent;color:#fff;font:400 20px/1 var(--titulo);cursor:pointer;display:grid;place-items:center}
+.redondo:hover{background:#fff;color:var(--preto)}
+.redondo:focus-visible{outline:3px solid #B27A45;outline-offset:2px}
+
+/* paleta rápida: clicar copia o HEX */
+.paleta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.paleta em{font:400 14px/1.3 var(--titulo);font-style:normal;color:var(--sub);margin-right:6px}
+.cor{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--linha);background:var(--bg);color:var(--ink);font:400 14px/1 var(--titulo);cursor:pointer;transition:border-color .2s}
+.cor:hover{border-color:var(--ink)}
+.cor:focus-visible{outline:3px solid #B27A45;outline-offset:2px}
+.cor i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,20,20,.12)}
+.cor b{font-weight:700}
+.toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,20px);opacity:0;background:var(--preto);color:#fff;font:700 14px/1 var(--titulo);padding:14px 20px;border-radius:999px;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.quadro,.quadro:hover{transition:none;transform:none}.toast{transition:none}}
+.arq b{font-weight:700}
+.arq span{color:var(--sub);font-size:13px}
+.grupo{font:700 14px/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:34px 0 14px}
+footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 14px/1.5 var(--titulo);color:var(--sub);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:600px){
+  .marca span{display:none}.btn{padding:13px 16px;font-size:14px}
+  .abre .anel{opacity:.22;right:-55%}
+  html{scroll-padding-top:120px}
+}
+</style></head>
+<body>
+<header class="barra">
+  <div class="in">
+    <a class="marca" href="#inicio"><img id="logoBarra" src="vetores/simbolo_preto.svg" alt=""><div><b>POVO DO REINO</b><span>Manual de identidade visual</span></div></a>
+    <a class="btn" id="baixar1" href="manual.pdf" download="Manual da Marca - Povo do Reino.pdf">Baixar PDF</a>
+  </div>
+  <nav class="idx" id="idx" aria-label="Seções do manual"></nav>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<section class="abre" id="inicio">
+  <div class="anel"><img id="espinhos" src="vetores/partes/espinhos_branco.svg" alt=""><img src="vetores/partes/coroa_centro_branca.svg" alt=""></div>
+  <div class="in">
+    <small>COMUNIDADE CRISTÃ POVO DO REINO</small>
+    <h1>Manual de identidade visual</h1>
+    <p>Tudo o que a marca precisa para aparecer do mesmo jeito em qualquer lugar: símbolo, cores, letras, grafismos, ícones e modelos. Navegue pelas páginas ou baixe o PDF completo.</p>
+    <div class="acoes"><a class="btn" id="baixar2" href="manual.pdf" download="Manual da Marca - Povo do Reino.pdf">Baixar o manual em PDF</a><span class="ver" id="ver"></span></div>
+    <div class="aviso" id="aviso" role="status"></div>
+  </div>
+</section>
+
+<main class="paginas" id="paginas"></main>
+
+<section class="arquivos" id="arquivos">
+  <div class="in">
+    <h3>Arquivos da marca</h3>
+    <p>Os vetores oficiais, prontos para usar no site, nas redes e na gráfica. Use sempre estes arquivos, sem redesenhar.</p>
+    <div class="grupo">Logos e símbolo</div>
+    <div class="arq" id="arqLogos"></div>
+    <div class="grupo">Ícones dos destaques</div>
+    <div class="arq" id="arqIcones"></div>
+  </div>
+</section>
+
+<div class="tela" id="tela" role="dialog" aria-modal="true" aria-label="Página em tela cheia">
+  <div class="topo"><span id="telaNome"></span><button class="redondo" id="ant" type="button" aria-label="Página anterior">‹</button><button class="redondo" id="prox" type="button" aria-label="Próxima página">›</button><button class="redondo" id="fechar" type="button" aria-label="Fechar">×</button></div>
+  <div class="palco" id="telaPalco"><img class="folha" id="folha" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><span>Comunidade Cristã Povo do Reino · Servimos ao Rei e ao seu Reino.</span><span id="rodVer"></span></footer>
+
+<script>
+{
+const VERSAO = 'Versão 2.1 · atualizado em 09/12/2026';
+const PDF = 'manual.pdf';
+const PAGINAS = [
+  ['simbolo','02','O símbolo','02_simbolo'],
+  ['versoes','03','Versões','03_versoes'],
+  ['protecao','04','Proteção e tamanho','04_protecao'],
+  ['cores','05','Cores','05_cores'],
+  ['degrades','06','Degradês','06_degrades'],
+  ['tipografia','07','Tipografia','07_tipografia'],
+  ['grafismos','08','Grafismos','08_grafismos'],
+  ['usos-incorretos','09','Usos incorretos','09_usos_incorretos'],
+  ['aplicacoes','10','Aplicações digitais','10_aplicacoes_digitais'],
+  ['icones','11','Ícones','11_icones'],
+  ['stories','12','Stories','12_stories'],
+  ['sugestoes','13','Sugestões (em teste)','13_sugestoes'],
+  ['encerramento','14','Encerramento','14_contracapa'],
+];
+const LOGOS = [
+  ['logo_vertical_preto.svg','Logo vertical','preto',0],
+  ['logo_vertical_branco.svg','Logo vertical','branco',1],
+  ['logo_horizontal_preto.svg','Logo horizontal','preto',0],
+  ['logo_horizontal_branco.svg','Logo horizontal','branco',1],
+  ['simbolo_preto.svg','Símbolo','preto',0],
+  ['simbolo_branco.svg','Símbolo','branco',1],
+  ['coroa_preta.svg','Coroa marcadora','preta',0],
+  ['coroa_branca.svg','Coroa marcadora','branca',1],
+];
+const ICONES = [['igreja','Nossa Igreja'],['cultos','Cultos'],['localizacao','Localização'],['testemunhos','Testemunhos'],['comece-aqui','Comece Aqui'],['benditas','Benditas'],['criancas','Crianças'],['kainos','Jovens Kainos'],['palavra','Palavra']];
+
+const $ = (id) => document.getElementById(id);
+$('ver').textContent = VERSAO; $('rodVer').textContent = VERSAO;
+
+$('idx').innerHTML = PAGINAS.map(([id, n, t]) => `<a href="#${id}" data-id="${id}">${n} ${t}</a>`).join('') + '<a href="#arquivos" data-id="arquivos">Arquivos</a>';
+const CORES = [
+  ['Preto Reino','#141414'],['Branco','#FFFFFF'],['Bege','#E9DCC8'],['Caramelo','#B27A45'],['Café','#3B2619'],
+  ['Musgo','#5F6B3E'],['Floresta','#1E3A1F'],['Folha','#6A9C2C'],['Broto','#BFD86E'],['Dourado','#D9A23B'],
+];
+const paleta = `<div class="paleta"><em>Clique numa cor para copiar o código:</em>${CORES.map(([n, h]) =>
+  `<button class="cor" type="button" data-hex="${h}" data-nome="${n}"><i style="background:${h}"></i><span><b>${n}</b> ${h}</span></button>`).join('')}</div>`;
+
+$('paginas').innerHTML = PAGINAS.map(([id, n, t, f], i) =>
+  `<section class="pg" id="${id}"><h2><b>${n}</b>${t}</h2><div class="quadro"><img src="paginas/${f}.png" alt="Página ${n}: ${t}" width="1920" height="1080" ${i > 1 ? 'loading="lazy"' : ''} decoding="async"><button class="abrir" type="button" data-i="${i}" aria-label="Abrir ${t} em tela cheia"></button><button class="selo" type="button" data-i="${i}">Ver em tela cheia</button></div>${id === 'cores' ? paleta : ''}</section>`).join('');
+
+// logos: no hover mostra a versão oposta, no fundo oposto
+const oposto = (f) => f.includes('preto') ? f.replace('preto', 'branco') : f.includes('branco') ? f.replace('branco', 'preto') : f.includes('preta') ? f.replace('preta', 'branca') : f.replace('branca', 'preta');
+$('arqLogos').innerHTML = LOGOS.map(([f, n, c, esc]) =>
+  `<button type="button" data-f="vetores/${f}" data-nome="${f}"><div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="vetores/${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="vetores/${oposto(f)}" alt=""></div></div><b>${n}</b><span>${c} · SVG</span></button>`).join('');
+// ícones: no hover o círculo ganha a cor da paleta, como nos destaques
+const COR_ICONE = { igreja: ['#5F6B3E', 1], cultos: ['#C8A982', 0], localizacao: ['#5C3D2A', 1], testemunhos: ['#E9DCC8', 0], 'comece-aqui': ['#141414', 1], benditas: ['#C8A982', 0], criancas: ['#5F6B3E', 1], kainos: ['#E9DCC8', 0], palavra: ['#141414', 1] };
+$('arqIcones').innerHTML = ICONES.map(([f, n]) => { const [c, b] = COR_ICONE[f];
+  return `<button type="button" data-f="vetores/icones/${f}_preto.svg" data-nome="icone_${f}.svg"><div class="vis"><div class="l a" style="background:#fff"><img src="vetores/icones/${f}_preto.svg" alt=""></div><div class="l b" style="background:#fff"><span style="height:80%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:${c}"><img src="vetores/icones/${f}_${b ? 'branco' : 'preto'}.svg" alt="" style="width:46%;max-width:none;max-height:none"></span></div></div><b>${n}</b><span>preto · SVG</span></button>`; }).join('');
+
+
+// índice: marca a seção visível
+const links = [...document.querySelectorAll('.idx a')];
+const vis = new IntersectionObserver((ents) => {
+  for (const e of ents) if (e.isIntersecting) {
+    links.forEach((a) => a.classList.toggle('on', a.dataset.id === e.target.id));
+    const on = links.find((a) => a.dataset.id === e.target.id);
+    // mexe só o índice, na horizontal; nunca a página (scrollIntoView puxava a rolagem para trás)
+    if (on) { const nav = $('idx'), l = on.offsetLeft - nav.offsetLeft, r = l + on.offsetWidth;
+      if (l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: l - 16, behavior: 'smooth' }); }
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.pg, #arquivos').forEach((s) => vis.observe(s));
+
+// coroa da abertura gira com a rolagem + barra de leitura
+let pedido = false;
+const aoRolar = () => {
+  pedido = false;
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  $('progresso').style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+};
+addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } }, { passive: true });
+aoRolar();
+
+// tela cheia: folhear as páginas
+let atual = 0;
+const tela = $('tela'), folha = $('folha');
+const mostra = (i) => {
+  atual = (i + PAGINAS.length) % PAGINAS.length;
+  const [id, n, t, f] = PAGINAS[atual];
+  folha.src = `paginas/${f}.png`; folha.alt = `Página ${n}: ${t}`;
+  $('telaNome').textContent = `${n} / ${PAGINAS.length} · ${t.toUpperCase()}`;
+};
+let voltarPara = null;
+const abre = (i, origem) => { voltarPara = origem; mostra(i); tela.classList.add('on'); document.body.style.overflow = 'hidden'; $('fechar').focus(); };
+const fecha = () => { tela.classList.remove('on'); document.body.style.overflow = ''; if (voltarPara) voltarPara.focus(); };
+document.querySelectorAll('.abrir, .selo').forEach((b) => b.addEventListener('click', () => abre(+b.dataset.i, b)));
+
+// páginas vivas: no computador, a página vira HTML de verdade (cores crescem, blocos reagem).
+// Ela é preparada antes do mouse chegar: assim que a página encosta na tela e a rolagem para.
+// Só as páginas perto da tela ficam vivas, para a rolagem continuar leve.
+const podeVivo = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const quadros = [...document.querySelectorAll('.quadro')];
+const escalaViva = (q) => { const v = q.querySelector('.vivo'); if (v) v.style.transform = `scale(${q.clientWidth / 1920})`; };
+const ativar = (q) => {
+  if (q.querySelector('.vivo')) return;
+  const [, n, t, f] = PAGINAS[quadros.indexOf(q)];
+  const v = document.createElement('iframe');
+  v.className = 'vivo'; v.src = `paginas/${f}.html`; v.title = `${n} ${t}`; v.tabIndex = -1; v.setAttribute('allow', 'clipboard-write');
+  v.addEventListener('load', () => { v.classList.add('ok'); q.classList.add('vivo-on'); });
+  q.append(v); escalaViva(q);
+};
+const desativar = (q) => { const v = q.querySelector('.vivo'); if (v) v.remove(); q.classList.remove('vivo-on'); };
+if (podeVivo) {
+  const perto = new Set();
+  let parado = 0;
+  const prepara = () => { clearTimeout(parado); parado = setTimeout(() => perto.forEach(ativar), 140); };
+  const obs = new IntersectionObserver((ents) => {
+    for (const e of ents) { if (e.isIntersecting) perto.add(e.target); else { perto.delete(e.target); desativar(e.target); } }
+    prepara();
+  }, { rootMargin: '250px 0px' });
+  quadros.forEach((q) => { obs.observe(q); q.addEventListener('mouseenter', () => ativar(q)); });
+  addEventListener('scroll', prepara, { passive: true });
+}
+addEventListener('resize', () => quadros.forEach(escalaViva));
+$('ant').addEventListener('click', () => mostra(atual - 1));
+$('prox').addEventListener('click', () => mostra(atual + 1));
+$('fechar').addEventListener('click', fecha);
+tela.addEventListener('click', (e) => { if (e.target === tela || e.target === $('telaPalco')) fecha(); });
+addEventListener('keydown', (e) => {
+  if (!tela.classList.contains('on')) return;
+  if (e.key === 'Escape') fecha();
+  else if (e.key === 'ArrowRight') mostra(atual + 1);
+  else if (e.key === 'ArrowLeft') mostra(atual - 1);
+});
+
+// copiar a cor
+let tTimer = 0;
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove('on'), 2200); };
+document.querySelectorAll('.cor').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.hex); toast(`${b.dataset.nome} ${b.dataset.hex} copiado`); }
+  catch { toast(`Copie à mão: ${b.dataset.hex}`); }
+}));
+
+// logo da barra acompanha o tema
+const tema = () => { const esc = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); $('logoBarra').src = esc ? 'vetores/simbolo_branco.svg' : 'vetores/simbolo_preto.svg'; };
+tema(); new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
+
+// downloads: os vetores ficam na mesma pasta do site, então o navegador baixa direto.
+const salvar = (url, nome) => {
+  const a = document.createElement('a');
+  a.href = url; a.download = nome;
+  document.body.append(a); a.click(); a.remove();
+  toast(`Baixando ${nome}`);
+};
+document.querySelectorAll('.arq button').forEach((b) => b.addEventListener('click', () => salvar(b.dataset.f, b.dataset.nome)));
+}
+</script>
+</body></html>
