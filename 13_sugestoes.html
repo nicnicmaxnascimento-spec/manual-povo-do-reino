@@ -55,7 +55,7 @@
   <section class="fila">
     <div class="item">
       <div class="st s1">
-        <img class="sim" src="../vetores/simbolo_branco.svg" alt="">
+        <img class="sim" src="simbolo_branco.svg" alt="">
         <div class="rot">CULTO DE DOMINGO</div>
         <div class="tit">Nosso domingo começa aqui</div>
         <div class="sub">Às 18h, na sede.</div>
@@ -66,7 +66,7 @@
     <div class="item">
       <div class="st s2">
         <svg class="gig" id="gig" viewBox="119 156 262 191"></svg>
-        <img class="sim" src="../vetores/simbolo_preto.svg" alt="">
+        <img class="sim" src="simbolo_preto.svg" alt="">
         <div class="rot">PRIMEIRO DOMINGO</div>
         <div class="tit">Santa Ceia</div>
         <div class="sub">Venha participar à mesa.</div>
@@ -77,7 +77,7 @@
     <div class="item">
       <div class="st s3">
         <svg class="janela" id="janela" viewBox="119 156 262 191"></svg>
-        <img class="sim" src="../vetores/simbolo_branco.svg" alt="">
+        <img class="sim" src="simbolo_branco.svg" alt="">
         <div class="tit">Esperamos por você</div>
         <div class="sub">Domingo, 18h.</div>
         <div class="grao"></div>
@@ -96,6 +96,6 @@ const MASK = (id) => `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y=
 const FORMA = '<path d="M121,199 L190,222 L250,158 L310,222 L379,199 L346,313 L167,313 Z"/><path d="M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z"/>';
 document.getElementById('gig').innerHTML = MASK('m1') + `<g fill="#D9C6A8" mask="url(#m1)">${FORMA}</g>`;
 document.getElementById('janela').innerHTML = MASK('m2') +
-  `<clipPath id="c2">${FORMA}</clipPath><g mask="url(#m2)"><image href="img/ministro_close.jpg" x="112" y="150" width="276" height="205" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/></g>`;
+  `<clipPath id="c2">${FORMA}</clipPath><g mask="url(#m2)"><image href="ministro_close.jpg" x="112" y="150" width="276" height="205" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/></g>`;
 </script>
 </body></html>

@@ -53,7 +53,7 @@ const fundo = (c) => c.length === 2 ? `linear-gradient(200deg, ${c[0]}, ${c[1]} 
 const pos = (c) => c.length === 2 ? ['início', 'fim'] : ['canto', 'meio', 'fim'];
 document.getElementById('lista').innerHTML = DEG.map(([n, t, c, e]) => `
   <section class="deg${e ? ' esc' : ''}" style="background:${fundo(c)}" data-cod="${c.join(' ')}">
-    <div class="topo"><img src="../vetores/simbolo_${e ? 'branco' : 'preto'}.svg" alt=""><div class="tipo">${t}</div></div>
+    <div class="topo"><img src="simbolo_${e ? 'branco' : 'preto'}.svg" alt=""><div class="tipo">${t}</div></div>
     <div><div class="nome">${n}</div>
       <div class="cod">${c.map((h, i) => `<i style="background:${h}"></i>${pos(c)[i]} ${h}`).join('&nbsp;&nbsp;&nbsp;')}</div></div>
     <span class="copiado">CÓDIGOS COPIADOS</span>

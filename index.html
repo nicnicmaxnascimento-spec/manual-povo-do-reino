@@ -126,7 +126,7 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
 <body>
 <header class="barra">
   <div class="in">
-    <a class="marca" href="#inicio"><img id="logoBarra" src="vetores/simbolo_preto.svg" alt=""><div><b>POVO DO REINO</b><span>Manual de identidade visual</span></div></a>
+    <a class="marca" href="#inicio"><img id="logoBarra" src="simbolo_preto.svg" alt=""><div><b>POVO DO REINO</b><span>Manual de identidade visual</span></div></a>
     <a class="btn" id="baixar1" href="manual.pdf" download="Manual da Marca - Povo do Reino.pdf">Baixar PDF</a>
   </div>
   <nav class="idx" id="idx" aria-label="Seções do manual"></nav>
@@ -134,7 +134,7 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
 </header>
 
 <section class="abre" id="inicio">
-  <div class="anel"><img id="espinhos" src="vetores/partes/espinhos_branco.svg" alt=""><img src="vetores/partes/coroa_centro_branca.svg" alt=""></div>
+  <div class="anel"><img id="espinhos" src="espinhos_branco.svg" alt=""><img src="coroa_centro_branca.svg" alt=""></div>
   <div class="in">
     <small>COMUNIDADE CRISTÃ POVO DO REINO</small>
     <h1>Manual de identidade visual</h1>
@@ -208,16 +208,16 @@ const paleta = `<div class="paleta"><em>Clique numa cor para copiar o código:</
   `<button class="cor" type="button" data-hex="${h}" data-nome="${n}"><i style="background:${h}"></i><span><b>${n}</b> ${h}</span></button>`).join('')}</div>`;
 
 $('paginas').innerHTML = PAGINAS.map(([id, n, t, f], i) =>
-  `<section class="pg" id="${id}"><h2><b>${n}</b>${t}</h2><div class="quadro"><img src="paginas/${f}.png" alt="Página ${n}: ${t}" width="1920" height="1080" ${i > 1 ? 'loading="lazy"' : ''} decoding="async"><button class="abrir" type="button" data-i="${i}" aria-label="Abrir ${t} em tela cheia"></button><button class="selo" type="button" data-i="${i}">Ver em tela cheia</button></div>${id === 'cores' ? paleta : ''}</section>`).join('');
+  `<section class="pg" id="${id}"><h2><b>${n}</b>${t}</h2><div class="quadro"><img src="${f}.png" alt="Página ${n}: ${t}" width="1920" height="1080" ${i > 1 ? 'loading="lazy"' : ''} decoding="async"><button class="abrir" type="button" data-i="${i}" aria-label="Abrir ${t} em tela cheia"></button><button class="selo" type="button" data-i="${i}">Ver em tela cheia</button></div>${id === 'cores' ? paleta : ''}</section>`).join('');
 
 // logos: no hover mostra a versão oposta, no fundo oposto
 const oposto = (f) => f.includes('preto') ? f.replace('preto', 'branco') : f.includes('branco') ? f.replace('branco', 'preto') : f.includes('preta') ? f.replace('preta', 'branca') : f.replace('branca', 'preta');
 $('arqLogos').innerHTML = LOGOS.map(([f, n, c, esc]) =>
-  `<button type="button" data-f="vetores/${f}" data-nome="${f}"><div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="vetores/${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="vetores/${oposto(f)}" alt=""></div></div><b>${n}</b><span>${c} · SVG</span></button>`).join('');
+  `<button type="button" data-f="${f}" data-nome="${f}"><div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="${oposto(f)}" alt=""></div></div><b>${n}</b><span>${c} · SVG</span></button>`).join('');
 // ícones: no hover o círculo ganha a cor da paleta, como nos destaques
 const COR_ICONE = { igreja: ['#5F6B3E', 1], cultos: ['#C8A982', 0], localizacao: ['#5C3D2A', 1], testemunhos: ['#E9DCC8', 0], 'comece-aqui': ['#141414', 1], benditas: ['#C8A982', 0], criancas: ['#5F6B3E', 1], kainos: ['#E9DCC8', 0], palavra: ['#141414', 1] };
 $('arqIcones').innerHTML = ICONES.map(([f, n]) => { const [c, b] = COR_ICONE[f];
-  return `<button type="button" data-f="vetores/icones/${f}_preto.svg" data-nome="icone_${f}.svg"><div class="vis"><div class="l a" style="background:#fff"><img src="vetores/icones/${f}_preto.svg" alt=""></div><div class="l b" style="background:#fff"><span style="height:80%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:${c}"><img src="vetores/icones/${f}_${b ? 'branco' : 'preto'}.svg" alt="" style="width:46%;max-width:none;max-height:none"></span></div></div><b>${n}</b><span>preto · SVG</span></button>`; }).join('');
+  return `<button type="button" data-f="${f}_preto.svg" data-nome="icone_${f}.svg"><div class="vis"><div class="l a" style="background:#fff"><img src="${f}_preto.svg" alt=""></div><div class="l b" style="background:#fff"><span style="height:80%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:${c}"><img src="${f}_${b ? 'branco' : 'preto'}.svg" alt="" style="width:46%;max-width:none;max-height:none"></span></div></div><b>${n}</b><span>preto · SVG</span></button>`; }).join('');
 
 
 // índice: marca a seção visível
@@ -249,7 +249,7 @@ const tela = $('tela'), folha = $('folha');
 const mostra = (i) => {
   atual = (i + PAGINAS.length) % PAGINAS.length;
   const [id, n, t, f] = PAGINAS[atual];
-  folha.src = `paginas/${f}.png`; folha.alt = `Página ${n}: ${t}`;
+  folha.src = `${f}.png`; folha.alt = `Página ${n}: ${t}`;
   $('telaNome').textContent = `${n} / ${PAGINAS.length} · ${t.toUpperCase()}`;
 };
 let voltarPara = null;
@@ -267,7 +267,7 @@ const ativar = (q) => {
   if (q.querySelector('.vivo')) return;
   const [, n, t, f] = PAGINAS[quadros.indexOf(q)];
   const v = document.createElement('iframe');
-  v.className = 'vivo'; v.src = `paginas/${f}.html`; v.title = `${n} ${t}`; v.tabIndex = -1; v.setAttribute('allow', 'clipboard-write');
+  v.className = 'vivo'; v.src = `${f}.html`; v.title = `${n} ${t}`; v.tabIndex = -1; v.setAttribute('allow', 'clipboard-write');
   v.addEventListener('load', () => { v.classList.add('ok'); q.classList.add('vivo-on'); });
   q.append(v); escalaViva(q);
 };
@@ -304,7 +304,7 @@ document.querySelectorAll('.cor').forEach((b) => b.addEventListener('click', asy
 }));
 
 // logo da barra acompanha o tema
-const tema = () => { const esc = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); $('logoBarra').src = esc ? 'vetores/simbolo_branco.svg' : 'vetores/simbolo_preto.svg'; };
+const tema = () => { const esc = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); $('logoBarra').src = esc ? 'simbolo_branco.svg' : 'simbolo_preto.svg'; };
 tema(); new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
 
