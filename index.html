@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual da Marca · Povo do Reino</title>
-<meta name="claude:search" content="Manual de identidade visual online da Comunidade Cristã Povo do Reino. Mostra, página por página, o símbolo, as versões do logo, as cores, a tipografia, os grafismos, os ícones e o modelo de stories, e baixa o PDF completo e os arquivos vetoriais. Lembra um brand book ou guia de marca em formato de site.">
+<meta name="claude:search" content="Manual de identidade visual online da Comunidade Cristã Povo do Reino. Mostra, página por página, o símbolo, as versões do logo, as cores, a tipografia, os grafismos, os ícones e o modelo de stories, e baixa o PDF completo e os arquivos da marca em PNG transparente e SVG. Lembra um brand book ou guia de marca em formato de site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
 <style>
@@ -28,7 +28,7 @@ a{color:inherit}
 .marca b{font:700 14px/1.2 var(--titulo);letter-spacing:.04em;white-space:nowrap}
 .marca span{display:block;font:400 13px/1.2 var(--titulo);color:var(--sub)}
 .btn{font:700 15px/1 var(--titulo);border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 22px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
-.btn:focus-visible,.idx a:focus-visible,.arq button:focus-visible{outline:3px solid #B27A45;outline-offset:3px}
+.btn:focus-visible,.idx a:focus-visible{outline:3px solid #B27A45;outline-offset:3px}
 .btn[disabled]{opacity:.55;cursor:progress}
 .barra .btn{padding:10px 16px;min-height:40px;font-size:14px;flex:none}
 .idx{display:flex;gap:4px;overflow-x:auto;flex:1;margin:0;padding:0;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 24px),transparent)}
@@ -64,17 +64,24 @@ a{color:inherit}
 .arquivos h3{font:700 clamp(28px,3.4vw,40px)/1.05 var(--titulo);margin:0 0 10px}
 .arquivos p{margin:0 0 28px;color:var(--sub);max-width:60ch}
 .arq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
-.arq button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--linha);border-radius:18px;padding:16px;cursor:pointer;min-height:44px;font:400 14px/1.3 var(--titulo)}
-.arq button:hover{border-color:var(--ink)}
+.arq .card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--linha);border-radius:18px;padding:16px;font:400 14px/1.3 var(--titulo)}
+.arq .card:hover{border-color:var(--ink)}
+/* dois botões em cada cartão: PNG (fundo transparente, o mais usado) e SVG (gráfica e edição) */
+.arq .bts{display:flex;gap:8px;width:100%;margin-top:4px}
+.arq .bts button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:700 14px/1 var(--titulo);letter-spacing:.04em;cursor:pointer}
+.arq .bts button.sv{background:transparent;color:var(--ink);border-color:var(--linha)}
+.arq .bts button.sv:hover{border-color:var(--ink)}
+.arq .bts button:focus-visible{outline:3px solid #B27A45;outline-offset:2px}
+.arq .bts button[disabled]{opacity:.55;cursor:progress}
 .arq .vis{width:100%;aspect-ratio:3/2;border-radius:12px;position:relative;overflow:hidden;background:#fff}
 .arq .vis.esc{background:var(--preto)}
 .arq .vis .l{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .25s,background-color .25s}
 .arq .vis .l img{max-width:70%;max-height:64%}
 .arq .vis .b{opacity:0}
-.arq button:hover .vis .a,.arq button:focus-visible .vis .a{opacity:0}
-.arq button:hover .vis .b,.arq button:focus-visible .vis .b{opacity:1}
+.arq .card:hover .vis .a,.arq .card:focus-within .vis .a{opacity:0}
+.arq .card:hover .vis .b,.arq .card:focus-within .vis .b{opacity:1}
 .arq .vis .dica{position:absolute;right:8px;bottom:6px;font:400 11px/1 var(--titulo);color:#8A867E;opacity:0;transition:opacity .25s}
-.arq button:hover .dica{opacity:1}
+.arq .card:hover .dica{opacity:1}
 
 /* barra de leitura */
 .progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
@@ -202,7 +209,7 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
 <section class="arquivos" id="arquivos">
   <div class="in">
     <h3>Arquivos da marca</h3>
-    <p>Os vetores oficiais, prontos para usar no site, nas redes e na gráfica. Use sempre estes arquivos, sem redesenhar.</p>
+    <p>Os arquivos oficiais, prontos para usar. Baixe em PNG, com fundo transparente, para redes, documentos e apresentações. Baixe em SVG para a gráfica e para editar. Use sempre estes arquivos, sem redesenhar.</p>
     <div class="grupo">Logos e símbolo</div>
     <div class="arq" id="arqLogos"></div>
     <div class="grupo">Ícones dos destaques</div>
@@ -285,17 +292,24 @@ $('paginas').innerHTML = PAGINAS.map(([id, n, t, f], i) =>
 
 // logos: no hover mostra a versão oposta, no fundo oposto
 const oposto = (f) => f.includes('preto') ? f.replace('preto', 'branco') : f.includes('branco') ? f.replace('branco', 'preto') : f.includes('preta') ? f.replace('preta', 'branca') : f.replace('branca', 'preta');
-$('arqLogos').innerHTML = LOGOS.map(([f, n, c, esc]) =>
-  `<button type="button" data-f="${f}" data-nome="${f}"><div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="${oposto(f)}" alt=""></div></div><b>${n}</b><span>${c} · SVG</span></button>`).join('');
-// ministérios: colorido, positivo e negativo de cada um
-const MIN = [['huns', 'Clube H.U.N.S', '#fff'], ['acao', 'Ação do Reino', '#fff'], ['criancas', 'Crianças do Reino', '#1A2650'], ['ebpr', 'Escola Bíblica', '#F5F0E8', 'png']];
+// cartão: desenho, nome e os dois botões (PNG transparente e SVG); sem SVG, só o PNG
+const cartao = (vis, n, rot, png, svg, svgNome) => `<div class="card">${vis}<b>${n}</b><span>${rot}</span><div class="bts">` +
+  `<button type="button" data-f="${png}" data-nome="${png}" aria-label="Baixar ${n}, ${rot}, em PNG">PNG</button>` +
+  (svg ? `<button type="button" class="sv" data-f="${svg}" data-nome="${svgNome}" aria-label="Baixar ${n}, ${rot}, em SVG">SVG</button>` : '') + `</div></div>`;
+$('arqLogos').innerHTML = LOGOS.map(([f, n, c, esc]) => cartao(
+  `<div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="${oposto(f)}" alt=""></div></div>`,
+  n, c, f.replace('.svg', '.png').replace(/_/g, '-'), `${f}`, f)).join('');
+// ministérios: colorido, positivo e negativo de cada um (a Escola Bíblica só existe em PNG)
+const MIN = [['huns', 'Clube H.U.N.S', '#fff', 'clube-huns'], ['acao', 'Ação do Reino', '#fff', 'acao-do-reino'], ['criancas', 'Crianças do Reino', '#1A2650', 'criancas-do-reino'], ['ebpr', 'Escola Bíblica', '#F5F0E8', 'escola-biblica', 'png']];
 const VMIN = [['colorido', 'colorido'], ['positivo', 'positivo (preto)'], ['negativo', 'negativo (branco)']];
-$('arqMinisterios').innerHTML = MIN.map(([id, n, fc, ext = 'svg']) => VMIN.map(([v, rot]) => { const f = `ministerio_${id}_${v}.${ext}`, bg = v === 'negativo' ? '#141414' : v === 'colorido' ? fc : '#fff';
-  return `<button type="button" data-f="${f}" data-nome="ministerio_${id}_${v}.${ext}"><div class="vis"><div class="l a" style="background:${bg}"><img src="${f}" alt=""></div><div class="l b" style="background:${bg}"><img src="${f}" alt=""></div></div><b>${n}</b><span>${rot} · ${ext.toUpperCase()}</span></button>`; }).join('')).join('');
+$('arqMinisterios').innerHTML = MIN.map(([id, n, fc, nomePng, ext = 'svg']) => VMIN.map(([v, rot]) => { const f = `ministerio_${id}_${v}.${ext}`, bg = v === 'negativo' ? '#141414' : v === 'colorido' ? fc : '#fff';
+  return cartao(`<div class="vis"><div class="l a" style="background:${bg}"><img src="${f}" alt=""></div><div class="l b" style="background:${bg}"><img src="${f}" alt=""></div></div>`,
+    n, rot, `${nomePng}-${v}.png`, ext === 'svg' ? `${f}` : '', `ministerio_${id}_${v}.svg`); }).join('')).join('');
 // ícones: no hover o círculo ganha a cor da paleta, como nos destaques
 const COR_ICONE = { igreja: ['#5F6B3E', 1], cultos: ['#C8A982', 0], localizacao: ['#5C3D2A', 1], testemunhos: ['#E9DCC8', 0], 'comece-aqui': ['#141414', 1], benditas: ['#C8A982', 0], criancas: ['#5F6B3E', 1], kainos: ['#E9DCC8', 0], palavra: ['#141414', 1] };
 $('arqIcones').innerHTML = ICONES.map(([f, n]) => { const [c, b] = COR_ICONE[f];
-  return `<button type="button" data-f="${f}_preto.svg" data-nome="icone_${f}.svg"><div class="vis"><div class="l a" style="background:#fff"><img src="${f}_preto.svg" alt=""></div><div class="l b" style="background:#fff"><span style="height:80%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:${c}"><img src="${f}_${b ? 'branco' : 'preto'}.svg" alt="" style="width:46%;max-width:none;max-height:none"></span></div></div><b>${n}</b><span>preto · SVG</span></button>`; }).join('');
+  return cartao(`<div class="vis"><div class="l a" style="background:#fff"><img src="${f}_preto.svg" alt=""></div><div class="l b" style="background:#fff"><span style="height:80%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:${c}"><img src="${f}_${b ? 'branco' : 'preto'}.svg" alt="" style="width:46%;max-width:none;max-height:none"></span></div></div>`,
+    n, 'preto', `icone-${f}-preto.png`, `${f}_preto.svg`, `icone_${f}.svg`); }).join('');
 
 
 // índice: marca a seção visível
@@ -458,7 +472,15 @@ const aviso = (t) => { $('aviso').textContent = t; if (t) toast(t); };
 const pedidoDl = (window.claude && claude.use) ? claude.use('downloads').then((d) => (dl = d)).catch(() => null) : Promise.resolve(null);
 const pegaDl = () => dl ? Promise.resolve(dl) : Promise.race([pedidoDl, new Promise((r) => setTimeout(() => r(null), 6000))]);
 // o PDF fica no Google Drive (link direto nos botões). Os vetores: se o Claude não liberar o download, o código SVG é copiado.
+// fora do Claude (site do GitHub): baixa o arquivo direto, do jeito normal do navegador
+const baixarDireto = async (url, nome) => {
+  const r = await fetch(url); if (!r.ok) throw { code: 'fetch' };
+  const u = URL.createObjectURL(await r.blob()), a = document.createElement('a');
+  a.href = u; a.download = nome; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+};
 const semDownload = async (url, nome) => {
+  if (!window.claude) { try { await baixarDireto(url, nome); } catch { aviso('Não foi possível baixar o arquivo. Tente de novo.'); } return; }
   if (!/\.svg$/i.test(url)) { $('fora').classList.add('on'); $('foraAbrir').focus(); return; }
   try { const svg = await (await fetch(url)).text(); await navigator.clipboard.writeText(svg); toast(`Código SVG de ${nome} copiado. Cole num arquivo .svg ou direto no site.`); }
   catch { $('fora').classList.add('on'); $('foraAbrir').focus(); }
