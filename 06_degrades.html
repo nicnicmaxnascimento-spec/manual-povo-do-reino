@@ -2,65 +2,50 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>06 · Degradês</title>
 <link rel="stylesheet" href="manual.css">
 <style>
-.pagina { grid-template-columns: repeat(3, 1fr); grid-template-rows: 250px 1fr 1fr; }
-.cab { grid-column: 1 / 3; padding: 36px 48px; display: flex; flex-direction: column; justify-content: center; }
-.cab .secao { margin-bottom: 18px; color: var(--cinza); }
-.cab h1 { font-size: 50px; margin-bottom: 14px; }
-.cab h1 em { font-style: normal; color: #B27A45; }
-.cab p { font-size: 20px; color: #4A463F; max-width: 1080px; }
-.regras { padding: 30px 36px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-.regras div { font-family: var(--titulo); font-size: 18px; line-height: 1.35; display: flex; gap: 14px; }
-.regras b { color: #C8A982; min-width: 28px; }
-.deg { border-radius: 28px; padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; color: var(--preto); position: relative; }
-.deg.esc { color: #fff; }
-.deg .topo { display: flex; justify-content: space-between; align-items: flex-start; }
-.deg .topo img { width: 50px; }
-.deg .tipo { font-family: var(--titulo); font-weight: 700; font-size: 13px; letter-spacing: .16em; opacity: .8; }
-.deg .nome { font-family: var(--titulo); font-weight: 700; font-size: 34px; line-height: 1.05; margin-bottom: 12px; }
-.deg .cod { font-family: var(--titulo); font-size: 15px; letter-spacing: .05em; line-height: 1.6; }
-.deg .cod i { font-style: normal; display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
-.deg .copiado { position: absolute; right: 22px; bottom: 22px; font: 700 13px/1 var(--titulo); letter-spacing: .08em; background: var(--preto); color: #fff; padding: 9px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; }
-.deg.esc .copiado { background: #fff; color: var(--preto); }
-.deg.ok .copiado { opacity: 1; }
+:root { --texto: var(--titulo); } /* sem serifa */
+.pagina { grid-template-columns: 420px repeat(5, 1fr); grid-template-rows: 1fr; }
+.lado { padding: 44px 40px; display: flex; flex-direction: column; }
+.lado .secao { color: var(--cinza); margin-bottom: 30px; }
+.lado h1 { font-size: 48px; margin-bottom: 22px; }
+.lado p { font-size: 19px; color: #4A463F; }
+.lado ol { list-style: none; margin-top: auto; }
+.lado li { border-top: 1px solid var(--linha); padding: 14px 0; font-family: var(--titulo); font-size: 16px; line-height: 1.4; }
+.lado li b { display: block; font-size: 13px; letter-spacing: .18em; color: #9F4A29; margin-bottom: 3px; }
+.deg { border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 24px; font-family: var(--titulo); }
+.deg .nome { font-weight: 700; font-size: 26px; position: relative; z-index: 2; }
+.deg .de { font-family: var(--texto); font-size: 15px; opacity: .85; margin-top: 6px; position: relative; z-index: 2; }
+.deg .cod { position: relative; z-index: 2; font-size: 14px; letter-spacing: .05em; line-height: 1.9; }
+.deg .cod span { display: inline-block; width: 64px; opacity: .75; }
+.grao { position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay; z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 </style></head>
 <body>
-<main class="pagina">
-  <section class="bloco claro cab">
+<main class="pagina" id="pg">
+  <section class="bloco claro lado">
     <div class="secao"><b>06</b>Degradês</div>
-    <h1>Um lado só. <em>Claro ou escuro.</em></h1>
-    <p>O degradê anda entre cores vizinhas da paleta, sem cruzar do claro para o escuro. No claro, a letra é preta; no escuro, branca. O Caramelo fica no meio, então entra só como ponta, longe do texto. Os códigos abaixo funcionam direto no Canva.</p>
+    <h1>Uma cor, do claro ao escuro.</h1>
+    <p>Os degradês saem dos papéis de parede e dos stories. Cada um fica dentro de uma família de cor, sem misturar cores, e passa de um tom para outro de leve.</p>
+    <ol>
+      <li><b>DIREÇÃO</b>Sempre na vertical, nunca na diagonal nem em círculo.</li>
+      <li><b>UMA FAMÍLIA</b>Nunca misture duas cores no mesmo degradê.</li>
+      <li><b>GRANULADO</b>Sempre com o granulado leve por cima.</li>
+      <li><b>TEXTO</b>Preto no Bege. Branco em todas as outras.</li>
+    </ol>
   </section>
-  <section class="bloco escuro regras">
-    <div><b>01</b>Só cores da paleta nas duas pontas</div>
-    <div><b>02</b>Claros com claros, escuros com escuros</div>
-    <div><b>03</b>Uma direção, na diagonal</div>
-    <div><b>04</b>A letra fica na parte mais calma</div>
-    <div><b>05</b>Logo sempre liso, preto ou branco</div>
-  </section>
-  <div id="lista" style="display:contents"></div>
 </main>
 <script>
-// [nome, exemplo, cores (do canto de cima para o de baixo), escuro?]
 const DEG = [
-  ['Areia → Bege', 'CLARO · LETRA PRETA', ['#C8A982', '#E9DCC8'], 0],
-  ['Dourado → Bege', 'CLARO · LETRA PRETA', ['#D9A23B', '#E9DCC8'], 0],
-  ['Caramelo no canto', 'CLARO · LETRA PRETA', ['#B27A45', '#C8A982', '#E9DCC8'], 0],
-  ['Marrom → Café', 'ESCURO · LETRA BRANCA', ['#5C3D2A', '#3B2619'], 1],
-  ['Caramelo no canto', 'ESCURO · LETRA BRANCA', ['#B27A45', '#5C3D2A', '#3B2619'], 1],
-  ['Musgo → Floresta', 'ESCURO · LETRA BRANCA', ['#5F6B3E', '#1E3A1F'], 1],
+  ['Bege', 'stories claros', ['#D5AF84', '#DCBC97', '#F0DFC7'], '#141414'],
+  ['Areia', 'papel de parede', ['#BE9363', '#AE7D4E', '#855430'], '#FFFFFF'],
+  ['Marrom café', 'papel e stories', ['#764E32', '#5D3C28', '#2D1A11'], '#FFFFFF'],
+  ['Brasa', 'Quarta Fire', ['#BB703A', '#9A532D', '#522819'], '#FFFFFF'],
+  ['Verde musgo', 'papel e stories', ['#697847', '#56673C', '#274024'], '#FFFFFF'],
 ];
-const fundo = (c) => c.length === 2 ? `linear-gradient(200deg, ${c[0]}, ${c[1]} 72%)` : `linear-gradient(200deg, ${c[0]}, ${c[1]} 48%, ${c[2]} 90%)`;
-const pos = (c) => c.length === 2 ? ['início', 'fim'] : ['canto', 'meio', 'fim'];
-document.getElementById('lista').innerHTML = DEG.map(([n, t, c, e]) => `
-  <section class="deg${e ? ' esc' : ''}" style="background:${fundo(c)}" data-cod="${c.join(' ')}">
-    <div class="topo"><img src="simbolo_${e ? 'branco' : 'preto'}.svg" alt=""><div class="tipo">${t}</div></div>
-    <div><div class="nome">${n}</div>
-      <div class="cod">${c.map((h, i) => `<i style="background:${h}"></i>${pos(c)[i]} ${h}`).join('&nbsp;&nbsp;&nbsp;')}</div></div>
-    <span class="copiado">CÓDIGOS COPIADOS</span>
-  </section>`).join('');
-// no site, clicar copia os códigos (no PDF não faz nada)
-document.querySelectorAll('.deg').forEach((d) => d.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(d.dataset.cod); d.classList.add('ok'); setTimeout(() => d.classList.remove('ok'), 1600); } catch {}
-}));
+document.getElementById('pg').insertAdjacentHTML('beforeend', DEG.map(([n, de, c, tx]) => `
+  <section class="deg" data-cod="${c.join(' ')}" style="color:${tx};background:linear-gradient(180deg, ${c[0]} 0%, ${c[1]} 50%, ${c[2]} 100%)">
+    <div><div class="nome">${n}</div><div class="de">${de}</div></div>
+    <div class="cod"><span>início</span>${c[0]}<br><span>meio</span>${c[1]}<br><span>fim</span>${c[2]}</div>
+    <i class="grao"></i>
+  </section>`).join(''));
 </script>
 </body></html>

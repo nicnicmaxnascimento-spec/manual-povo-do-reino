@@ -1,78 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>12 · Stories e fachada</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>12 · Stories</title>
 <link rel="stylesheet" href="manual.css">
 <style>
-.pagina { grid-template-columns: 1fr 470px; grid-template-rows: 1fr; }
-.palco { padding: 40px 44px; }
-.palco .secao { color: var(--cinza); }
-.palco h1 { font-size: 46px; margin: 14px 0 10px; }
-.palco > p { font-size: 19px; color: #4A463F; max-width: 1180px; }
-.fila { position: absolute; left: 44px; right: 44px; top: 250px; display: flex; gap: 40px; align-items: flex-start; }
-
-/* story 1080x1920 -> 324x576 (fator 0,3) */
-.st { position: relative; width: 324px; height: 576px; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(20,20,20,.18); background: #222; flex: none; }
-.st .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.st .topo { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, rgba(20,20,20,.45), rgba(20,20,20,0)); }
-.st .rot { position: absolute; top: 22px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-family: var(--titulo); font-weight: 700; font-size: 7px; letter-spacing: .14em; color: #fff; }
-.st .vel { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(180deg, rgba(241,239,234,0) 0%, rgba(241,239,234,.5) 60%, rgba(241,239,234,.72) 100%); }
-.st .titulo { position: absolute; left: 20px; right: 0; bottom: 50px; font-family: var(--titulo); font-weight: 700; font-size: 34px; line-height: .98; letter-spacing: .01em; color: #fff; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
-.st .titulo i { flex: 1; height: 1.5px; background: rgba(255,255,255,.9); }
-.st .arroba { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-family: var(--titulo); font-size: 7px; letter-spacing: .14em; color: rgba(255,255,255,.85); }
-
-.anota { width: 324px; margin-top: 18px; font-family: var(--titulo); font-weight: 700; font-size: 14px; letter-spacing: .18em; color: var(--cinza); }
-
-.spec { width: 330px; flex: none; padding-top: 4px; }
-.spec div { border-top: 1px solid var(--linha); padding: 14px 0 16px; }
-.spec b { display: block; font-family: var(--titulo); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; }
-.spec span { font-family: var(--texto); font-size: 16px; line-height: 1.45; color: #4A463F; }
-
-.fach { padding: 0; background: var(--preto); }
-.fach img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 62%; transform: scale(1.35); transform-origin: 78% 64%; }
-.fach .tag { position: absolute; left: 24px; right: 24px; bottom: 24px; background: var(--preto); color: #fff; border-radius: 20px; padding: 20px 22px; }
-.fach .tag b { display: block; font-family: var(--titulo); font-size: 15px; letter-spacing: .2em; color: var(--areia); margin-bottom: 6px; }
-.fach .tag span { font-family: var(--texto); font-size: 17px; line-height: 1.45; color: #D8D4CC; }
+:root { --texto: var(--titulo); } /* sem serifa */
+.pagina { grid-template-columns: 380px 1fr; grid-template-rows: 1fr; }
+.lado { padding: 44px 38px; display: flex; flex-direction: column; }
+.lado .secao { color: var(--cinza); margin-bottom: 30px; }
+.lado h1 { font-size: 46px; margin-bottom: 20px; }
+.lado p { font-size: 18px; color: #4A463F; margin-bottom: 14px; }
+.versoes { display: flex; gap: 10px; margin: 8px 0 0; }
+.versoes div { flex: 1; }
+.versoes img { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 9px; box-shadow: 0 8px 18px rgba(20,20,20,.16); }
+.versoes small { display: block; margin-top: 6px; font-family: var(--titulo); font-size: 11px; letter-spacing: .1em; color: var(--cinza); text-transform: uppercase; line-height: 1.35; }
+.btn { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--preto); color: #fff; text-decoration: none; font-family: var(--titulo); font-weight: 700; font-size: 17px; letter-spacing: .06em; padding: 20px 24px; border-radius: 999px; }
+.btn i { font-style: normal; font-size: 22px; }
+.nota { font-family: var(--titulo); font-size: 13px; letter-spacing: .06em; color: var(--cinza); margin-top: 12px; line-height: 1.5; }
+.palco { display: flex; flex-direction: column; gap: 22px; }
+.linha { display: flex; flex-direction: column; gap: 10px; }
+.rot { display: flex; align-items: baseline; gap: 14px; font-family: var(--titulo); border-bottom: 2px solid var(--linha); padding-bottom: 8px; }
+.rot b { font-size: 15px; letter-spacing: .22em; }
+.rot span { font-family: var(--texto); font-size: 15px; color: var(--cinza); }
+.fila { display: flex; gap: 14px; }
+.st { width: 205px; flex: none; }
+.st img { width: 205px; height: 364px; display: block; border-radius: 14px; box-shadow: 0 12px 26px rgba(20,20,20,.18); }
+.st small { display: block; margin-top: 7px; font-family: var(--titulo); font-size: 12px; letter-spacing: .12em; color: var(--cinza); text-transform: uppercase; }
 </style></head>
 <body>
 <main class="pagina">
-  <section class="bloco claro palco">
+  <section class="bloco claro lado">
     <div class="secao"><b>12</b>Stories</div>
-    <h1>O modelo dos stories.</h1>
-    <p>É o padrão que a igreja já usa. A foto ocupa a tela, o nome do culto fica pequeno no topo e o assunto aparece grande no rodapé, sobre um véu claro.</p>
-
-    <div class="fila">
-      <div>
-        <div class="st">
-          <img class="foto" src="louvor_palco.jpg" style="object-position:55% 50%" alt="">
-          <div class="topo"></div><div class="rot"><span>CULTO DE CELEBRAÇÃO</span><span>//</span><span>CULTO DE DOMINGO</span></div>
-          <div class="vel"></div>
-          <div class="titulo">Bem-<br>vindos!<i></i></div>
-          <div class="arroba">@CCPOVODOREINO</div>
-        </div>
-        <div class="anota">ABERTURA</div>
-      </div>
-      <div>
-        <div class="st">
-          <img class="foto" src="ministro_close.jpg" style="object-position:40% 30%" alt="">
-          <div class="topo"></div><div class="rot"><span>CULTO DE CELEBRAÇÃO</span><span>//</span><span>CULTO DE DOMINGO</span></div>
-          <div class="vel"></div>
-          <div class="titulo"><i></i>Louvor<i></i></div>
-          <div class="arroba">@CCPOVODOREINO</div>
-        </div>
-        <div class="anota">MOMENTO DO CULTO</div>
-      </div>
-      <div class="spec">
-        <div><b>Topo</b><span>Nome do culto em letras bem pequenas, caixa-alta, separado por duas barras.</span></div>
-        <div><b>Véu</b><span>Degradê claro subindo do rodapé até a metade da tela. Não cobre o rosto.</span></div>
-        <div><b>Título</b><span>Century Gothic Bold, caixa-alta, em branco. Uma ou duas palavras: Louvor, Palavra, Oração, Bem-vindos.</span></div>
-        <div><b>Linha</b><span>Traço fino ao lado do título, até a borda.</span></div>
-        <div><b>Assinatura</b><span>@ccpovodoreino pequeno e centralizado. O logo já está no avatar.</span></div>
+    <h1>Os modelos dos cultos.</h1>
+    <p>Dois modelos prontos, para o Culto de Domingo e o Quarta Fire. A foto ocupa o story inteiro, com o filtro de cor e o vazado da marca.</p>
+    <p>Cada story vem em três versões:</p>
+    <div class="versoes">
+      <div><img src="v3_ver_filtro.jpg" alt=""><small>Sem texto<br>para o Canva</small></div>
+      <div><img src="v3_ver_texto.jpg" alt=""><small>Com texto<br>pronto</small></div>
+      <div><img src="v3_ver_foto.jpg" alt=""><small>Com foto<br>referência</small></div>
+    </div>
+    <a class="btn" href="https://drive.google.com/drive/folders/1jAgEBwA7t9jJHGOryod5_1m_FBgP6nOk?usp=sharing" target="_blank" rel="noopener">Modelos para o Canva <i>↗</i></a>
+    <div class="nota">Arquivos em 1080 × 1920 px. É só pôr a foto por baixo.</div>
+  </section>
+  <section class="palco">
+    <div class="linha">
+      <div class="rot"><b>MODELO 01</b><span>coroa em vidro · 4 momentos · Verde, Marrom café, Bege, Brasa</span></div>
+      <div class="fila">
+        <div class="st"><img src="v3_m1_abertura_verde.jpg" alt=""><small>Abertura · Verde</small></div>
+        <div class="st"><img src="v3_m1_louvor_marrom.jpg" alt=""><small>Louvor · Marrom café</small></div>
+        <div class="st"><img src="v3_m1_oracao_bege.jpg" alt=""><small>Oração · Bege</small></div>
+        <div class="st"><img src="v3_m1_palavra_brasa.jpg" alt=""><small>Palavra · Brasa</small></div>
       </div>
     </div>
-  </section>
-
-  <section class="bloco fach">
-    <img src="fachada.png" alt="">
-    <div class="tag"><b>FACHADA</b><span>Lona preta com o logo branco no centro e, embaixo, horários e redes. É a aplicação mais vista da marca.</span></div>
+    <div class="linha">
+      <div class="rot"><b>MODELO 02</b><span>vazado da coroa ou da chama · 6 momentos · Domingo e Quarta Fire</span></div>
+      <div class="fila">
+        <div class="st"><img src="v3_m2_dom_verde_abertura.jpg" alt=""><small>Abertura · Domingo</small></div>
+        <div class="st"><img src="v3_m2_dom_bege_convite.jpg" alt=""><small>Convite · Domingo</small></div>
+        <div class="st"><img src="v3_m2_qua_brasa_louvor.jpg" alt=""><small>Louvor · Quarta Fire</small></div>
+        <div class="st"><img src="v3_m2_dom_marrom_oracao.jpg" alt=""><small>Oração · Domingo</small></div>
+        <div class="st"><img src="v3_m2_qua_bege_palavra.jpg" alt=""><small>Palavra · Quarta Fire</small></div>
+        <div class="st"><img src="v3_m2_qua_verde_registro.jpg" alt=""><small>Registro · Quarta Fire</small></div>
+      </div>
+    </div>
   </section>
 </main>
 </body></html>

@@ -44,11 +44,11 @@ p { font-size: 24px; line-height: 1.55; text-wrap: pretty; }
 
 /* No site: os blocos reagem ao mouse. No PDF nada disso aparece. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .bloco, .ancora, .deg { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, filter .3s; }
+  .bloco, .ancora, .deg { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
   .bloco:hover { transform: translateY(-5px); box-shadow: 0 22px 46px rgba(20,20,20,.13); }
   .ancora, .deg { cursor: pointer; position: relative; }
-  .ancora:hover, .deg:hover { transform: scale(1.06); box-shadow: 0 28px 56px rgba(20,20,20,.25); z-index: 3; }
-  .familias:hover .ancora:not(:hover), .pagina:has(.deg:hover) .deg:not(:hover) { filter: saturate(.75) brightness(.96); }
+  /* destaque: só cresce um pouco; as outras cores ficam como estão */
+  .ancora:hover, .deg:hover { transform: scale(1.04); box-shadow: 0 24px 48px rgba(20,20,20,.2); z-index: 3; }
   .ancora > div { transition: padding .25s; }
   .ancora > div:hover { padding-left: 28px; }
 }

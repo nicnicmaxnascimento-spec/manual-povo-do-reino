@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>09 · Efeitos</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+:root { --texto: var(--titulo); } /* sem serifa */
+.pagina { grid-template-columns: 400px 1fr 1fr 1.45fr; grid-template-rows: 1fr; }
+.intro { padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--areia); margin-bottom: 34px; }
+.intro h1 { font-size: 50px; margin-bottom: 26px; }
+.intro p { font-size: 19px; color: #D8D4CC; margin-bottom: 16px; }
+.intro ol { margin-top: auto; list-style: none; font-family: var(--titulo); font-size: 16px; letter-spacing: .08em; line-height: 2.1; color: #A8A39A; }
+.intro ol b { color: #BE9363; margin-right: 10px; }
+.tile { background: #2D1A11; color: #fff; }
+.tile > img { position: absolute; }
+.ficha { position: absolute; left: 22px; right: 22px; bottom: 22px; background: rgba(20,20,20,.82); backdrop-filter: blur(6px); border-radius: 20px; padding: 18px 20px 20px; font-family: var(--titulo); z-index: 3; }
+.ficha b { display: block; font-size: 21px; margin-bottom: 6px; }
+.ficha span { display: block; font-family: var(--texto); font-size: 15px; line-height: 1.45; color: #E2DED6; }
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin-top: 12px; font-size: 13px; letter-spacing: .06em; }
+.ficha dt { color: #BE9363; font-weight: 700; } .ficha dd { color: #fff; }
+
+/* granulado: recorte em tamanho real, ampliado 3x */
+.g1 .zoom { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.g1 .lupa { position: absolute; left: 22px; top: 22px; font-family: var(--titulo); font-weight: 700; font-size: 13px; letter-spacing: .18em; background: #141414; padding: 8px 12px; border-radius: 999px; z-index: 2; }
+/* vidro */
+.g2 .ref { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; }
+/* janelas */
+.g3 { background: var(--nevoa); }
+.g3 .par { position: absolute; left: 22px; right: 22px; top: 150px; display: flex; gap: 16px; }
+.g3 .par img { width: calc(50% - 8px); height: auto; align-self: flex-start; border-radius: 16px; box-shadow: 0 14px 30px rgba(20,20,20,.25); }
+</style></head>
+<body>
+<main class="pagina">
+  <section class="bloco escuro intro">
+    <div class="secao"><b>09</b>Efeitos</div>
+    <h1>Textura, vidro e vazado.</h1>
+    <p>Três efeitos dão o acabamento das peças. Eles vêm dos stories que a igreja já usa e deixam a cor lisa com cara de papel, não de tela.</p>
+    <p>No máximo dois por peça. O granulado entra sempre.</p>
+    <ol>
+      <li><b>01</b>Granulado</li>
+      <li><b>02</b>Coroa em vidro</li>
+      <li><b>03</b>Vazado</li>
+    </ol>
+  </section>
+
+  <section class="bloco tile g1">
+    <img class="zoom" src="fx_grao.png" alt="">
+    <div class="lupa">VISTO DE PERTO</div>
+    <div class="ficha"><b>01 Granulado</b><span>Um ruído fino e sem cor sobre todo fundo liso ou degradê. De longe some, de perto dá textura de papel.</span>
+      <dl><dt>TIPO</dt><dd>monocromático, grão fino</dd><dt>FORÇA</dt><dd>leve, cerca de 3%</dd><dt>ONDE</dt><dd>fundos de cor, nunca na foto</dd></dl></div>
+  </section>
+
+  <section class="bloco tile g2">
+    <img class="ref" src="v3_fx_vidro.jpg" alt="">
+    <div class="ficha"><b>02 Coroa em vidro</b><span>A foto ocupa o story inteiro, com o filtro de cor por cima. A coroa entra como um vidro: a foto passa por ela mais clara, e o filtro fica em volta.</span>
+      <dl><dt>FERRAMENTA</dt><dd>"Preparar foto para a coroa"</dd><dt>ONDE</dt><dd>stories do Modelo 01</dd></dl></div>
+  </section>
+
+  <section class="bloco tile g3">
+    <div class="par"><img src="v3_fx_coroa.jpg" alt=""><img src="v3_fx_chama.jpg" alt=""></div>
+    <div class="ficha"><b>03 Vazado</b><span>O filtro de cor cobre a foto inteira e se abre na forma da coroa (Domingo) ou da chama (Quarta Fire). Ali dentro a foto aparece limpa, sem filtro. É a marca da casa: toda peça com foto pode ter o vazado.</span>
+      <dl><dt>FILTRO</dt><dd>cor da paleta, cerca de 40% de opacidade</dd><dt>DOMINGO</dt><dd>vazado da coroa: Verde, Bege, Marrom café</dd><dt>QUARTA</dt><dd>vazado da chama: Verde, Bege, Brasa</dd></dl></div>
+  </section>
+</main>
+</body></html>

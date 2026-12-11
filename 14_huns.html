@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ministério</title>
+<link rel="stylesheet" href="manual.css">
+<style>
+.pagina { grid-template-columns: 460px 1fr 1fr 1fr; grid-template-rows: 1fr auto; }
+.intro { grid-row: 1 / 3; padding: 44px 40px; display: flex; flex-direction: column; }
+.intro .secao { color: var(--areia); margin-bottom: 34px; }
+.intro h1 { font-size: 56px; margin-bottom: 26px; }
+.intro p { font-size: 20px; color: #D8D4CC; margin-bottom: 18px; }
+.regras { margin-top: auto; display: grid; gap: 12px; }
+.regras div { font-family: var(--titulo); font-size: 16px; letter-spacing: .04em; color: #D8D4CC; display: flex; gap: 14px; align-items: baseline; }
+.regras b { color: var(--areia); min-width: 26px; }
+.v { display: grid; place-items: center; padding: 60px 48px; }
+.v img { width: 100%; max-height: 640px; object-fit: contain; }
+.rot { padding: 0 8px; display: flex; flex-direction: column; gap: 6px; }
+.rot b { font-family: var(--titulo); font-weight: 700; font-size: 18px; letter-spacing: .2em; text-transform: uppercase; }
+.rot span { font-family: var(--titulo); font-size: 16px; color: var(--cinza); }
+</style></head>
+<body>
+<main class="pagina" id="pg"></main>
+<script>
+const ID = 'huns';
+const M = {
+  huns:     { n: '14', nome: 'Clube H.U.N.S', sub: 'Ministério de homens', txt: ['Homens Unidos no Senhor.', 'O escudo com a coroa, os anéis e o capacete espartano formam o logotipo do ministério.'], fundo: '#FFFFFF' },
+  acao:     { n: '15', nome: 'Ação do Reino', sub: 'Ação social', txt: ['A ação social da igreja.', 'As pessoas de mãos dadas em volta da coroa: servir juntos, em nome do Rei.'], fundo: '#FFFFFF' },
+  criancas: { n: '16', nome: 'Crianças do Reino', sub: 'Ministério infantil', txt: ['O ministério mais colorido da família.', 'As letras dançando e a coroa no lugar do til.'], fundo: '#1A2650' },
+};
+const m = M[ID], f = (v) => `ministerio_${ID}_${v}.svg`;
+document.title = `${m.n} · ${m.nome}`;
+document.getElementById('pg').innerHTML = `
+  <section class="bloco escuro intro"><div class="secao"><b>${m.n}</b>${m.sub}</div><h1>${m.nome}</h1>${m.txt.map((t) => `<p>${t}</p>`).join('')}
+    <div class="regras"><div><b>01</b>Colorido sempre que possível</div><div><b>02</b>Positivo em fundo claro</div><div><b>03</b>Negativo em fundo escuro ou foto</div><div><b>04</b>Sem mudar cores nem proporções</div></div></section>
+  <section class="bloco v" style="background:${m.fundo};${m.fundo === '#FFFFFF' ? 'border:2px solid var(--linha)' : ''}"><img src="${f('colorido')}" alt=""></section>
+  <section class="bloco v contorno"><img src="${f('positivo')}" alt=""></section>
+  <section class="bloco v escuro"><img src="${f('negativo')}" alt=""></section>
+  <div class="rot"><b>Colorido</b><span>Versão principal</span></div>
+  <div class="rot"><b>Positivo</b><span>Preto, para fundo claro</span></div>
+  <div class="rot"><b>Negativo</b><span>Branco, para fundo escuro</span></div>`;
+</script>
+</body></html>

@@ -2,36 +2,37 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual da Marca · Povo do Reino</title>
-<meta name="description" content="Manual de identidade visual da Comunidade Cristã Povo do Reino: símbolo, cores, tipografia, grafismos, ícones e arquivos oficiais da marca.">
+<meta name="claude:search" content="Manual de identidade visual online da Comunidade Cristã Povo do Reino. Mostra, página por página, o símbolo, as versões do logo, as cores, a tipografia, os grafismos, os ícones e o modelo de stories, e baixa o PDF completo e os arquivos vetoriais. Lembra um brand book ou guia de marca em formato de site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Questrial&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
 <style>
 /* VOICE: sereno e firme, como o manual impresso
    IDEA: o próprio brand book encadernado, aberto página por página
    PICTURE: a coroa recortada pela borda no topo, depois as páginas reais do manual
-   COLOUR and TYPE: preto Reino e branco; bege de apoio; Century Gothic (Questrial) + Lora
+   COLOUR and TYPE: preto Reino e branco; bege de apoio; Century Gothic (Questrial) em tudo
    LAYOUT: barra fixa com o botão do PDF, índice em linha, páginas 16:9 empilhadas, arquivos no fim */
 :root{color-scheme:light dark;
   --bg:light-dark(#FFFFFF,#141414);--ink:light-dark(#141414,#F1EFEA);--sub:light-dark(#6E6A63,#A8A39A);
   --nevoa:light-dark(#F1EFEA,#1E1D1B);--linha:light-dark(#D9D5CC,#34312C);--bege:#E9DCC8;--preto:#141414;
-  --titulo:'Century Gothic','Questrial',sans-serif;--texto:'Lora',Georgia,serif}
+  --titulo:'Century Gothic','Questrial',sans-serif;--texto:'Century Gothic','Questrial',sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:132px;scroll-behavior:smooth}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--texto);overflow-x:clip}
 a{color:inherit}
 .barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha)}
-.barra .in{max-width:1320px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.marca img{width:36px;height:36px}
-.marca b{font:700 15px/1.2 var(--titulo);letter-spacing:.04em}
+.barra .in{max-width:1320px;margin:0 auto;padding:7px max(4vw,16px);display:flex;align-items:center;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.marca img{width:30px;height:30px}
+.marca b{font:700 14px/1.2 var(--titulo);letter-spacing:.04em;white-space:nowrap}
 .marca span{display:block;font:400 13px/1.2 var(--titulo);color:var(--sub)}
 .btn{font:700 15px/1 var(--titulo);border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:14px 22px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap}
 .btn:focus-visible,.idx a:focus-visible,.arq button:focus-visible{outline:3px solid #B27A45;outline-offset:3px}
 .btn[disabled]{opacity:.55;cursor:progress}
-.idx{display:flex;gap:6px;overflow-x:auto;max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 10px;scrollbar-width:none}
-.idx a{flex:none;text-decoration:none;font:400 14px/1 var(--titulo);padding:10px 14px;border-radius:999px;color:var(--sub);border:1px solid transparent}
+.barra .btn{padding:10px 16px;min-height:40px;font-size:14px;flex:none}
+.idx{display:flex;gap:4px;overflow-x:auto;flex:1;margin:0;padding:0;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 24px),transparent)}
+.idx a{flex:none;text-decoration:none;font:400 13px/1 var(--titulo);padding:9px 12px;border-radius:999px;color:var(--sub);border:1px solid transparent}
 .idx a:hover{color:var(--ink);border-color:var(--linha)}
 .idx a.on{color:var(--ink);border-color:var(--ink)}
 
@@ -51,8 +52,9 @@ a{color:inherit}
 .abre .ver{font:400 14px/1.4 var(--titulo);color:#8A867E}
 .aviso{font:400 14px/1.4 var(--titulo);color:#C8A982;min-height:20px;margin-top:12px}
 
-.paginas{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;gap:clamp(36px,5vw,64px)}
-.pg h2{font:700 15px/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:0 0 14px;display:flex;gap:14px}
+.paginas{max-width:1320px;margin:0 auto;padding:clamp(24px,3vw,40px) max(4vw,16px);display:grid;gap:clamp(28px,4vw,48px)}
+.pg{width:100%;max-width:min(100%,calc((100dvh - 112px) * 16 / 9));justify-self:center}
+.pg h2{font:700 13px/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:0 0 10px;display:flex;gap:12px}
 .pg h2 b{color:var(--ink)}
 .quadro{position:relative;width:100%;aspect-ratio:16/9;border-radius:clamp(10px,1.4vw,18px);overflow:hidden;background:var(--nevoa);box-shadow:0 1px 0 var(--linha),0 18px 40px rgba(20,20,20,.10)}
 .quadro img{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff}
@@ -90,6 +92,9 @@ a{color:inherit}
 .quadro.vivo-on{cursor:default}
 .quadro.vivo-on .abrir{display:none}
 .quadro:hover .selo{opacity:1}
+.pecas{position:absolute;inset:0;z-index:1;background:#fff;pointer-events:none;overflow:hidden}
+.peca{position:absolute;overflow:hidden}
+.quadro .peca img{position:absolute;inset:auto;max-width:none;height:auto;display:block;background:none}
 
 .tela{position:fixed;inset:0;z-index:20;background:rgba(14,14,14,.94);display:none;flex-direction:column}
 .tela.on{display:flex}
@@ -110,6 +115,22 @@ a{color:inherit}
 .cor:focus-visible{outline:3px solid #B27A45;outline-offset:2px}
 .cor i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,20,20,.12)}
 .cor b{font-weight:700}
+/* modelos para o Canva: texto e botão de verdade, fora da imagem da página */
+.modelos{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:16px;padding:20px 22px;border:1px solid var(--linha);border-radius:clamp(10px,1.4vw,18px);background:var(--nevoa)}
+.modelos div{flex:1 1 320px}
+.modelos b{display:block;font:700 18px/1.25 var(--titulo);margin-bottom:6px}
+.modelos p{margin:0;color:var(--sub);font-size:15px;max-width:62ch}
+.modelos .btn{flex:none}
+@media (max-width:600px){.modelos .btn{width:100%}}
+.fora{position:fixed;inset:0;z-index:25;background:rgba(14,14,14,.6);display:none;place-items:center;padding:16px}
+.fora.on{display:grid}
+.fora .caixa{position:relative;max-width:460px;background:var(--bg);color:var(--ink);border-radius:20px;padding:28px 26px 24px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.fora b{font:700 22px/1.2 var(--titulo);display:block;margin-bottom:10px;padding-right:36px}
+.fora p{margin:0 0 18px;color:var(--sub)}
+.fora .acoes2{display:flex;flex-wrap:wrap;gap:10px}
+.fora a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.fora .claro2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--linha)}
+.redondo2{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);font:400 24px/1 var(--titulo);cursor:pointer}
 .toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,20px);opacity:0;background:var(--preto);color:#fff;font:700 14px/1 var(--titulo);padding:14px 20px;border-radius:999px;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.quadro,.quadro:hover{transition:none;transform:none}.toast{transition:none}}
@@ -117,19 +138,51 @@ a{color:inherit}
 .arq span{color:var(--sub);font-size:13px}
 .grupo{font:700 14px/1 var(--titulo);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin:34px 0 14px}
 footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 14px/1.5 var(--titulo);color:var(--sub);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+/* 12 Stories no celular: esteira deslizante no lugar da imagem da página */
+.est{display:none}
+@media (max-width:700px){
+  #stories .quadro{display:none}
+  .est{display:block;background:var(--preto);color:#fff;margin:0 calc(-1 * max(4vw,16px));padding:16px 0 18px}
+  .est-mod{padding:0 20px;font:700 12px/1 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:#C8A982}
+  .est-palco{position:relative;height:min(56dvh,540px);margin-top:14px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .est-g{position:absolute;top:0;left:50%;height:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#222;will-change:transform,opacity;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+  .est img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;background:none}
+  /* as imagens têm um fio claro de 1 a 2 px na borda: o zoom leve corta esse fio */
+  .est-g img{transform:scale(1.035)}
+  .est-m img{transform:scale(1.06)}
+  .est-nome{padding:16px 20px 0;text-align:center;min-height:58px}
+  .est-nome b{display:block;font:700 20px/1.2 var(--titulo)}
+  .est-nome small{display:block;margin-top:4px;font:400 13px/1.2 var(--titulo);color:#8A867E;letter-spacing:.04em}
+  .est-fila{position:relative;height:178px;margin-top:4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+  .est-fila:focus-visible{box-shadow:inset 0 0 0 2px #C8A982}
+  .est-m{position:absolute;left:50%;top:50%;width:62px;height:110px;margin:-55px 0 0 -31px;border-radius:9px;overflow:hidden;background:#222;will-change:transform,opacity}
+  .est-div{position:absolute;left:50%;top:50%;width:1px;height:58px;margin-top:-29px;background:#C8A982;will-change:transform,opacity}
+  .est-dica{text-align:center;font:400 13px/1 var(--titulo);color:#8A867E;margin:0;letter-spacing:.04em}
+  /* fundo: degradê grafite até o preto, coroas do papel de parede em bege bem apagadas e granulado; sem contorno */
+  .est{position:relative;isolation:isolate}
+  .est > :not(.est-fundo){position:relative;z-index:1}
+  .est-fundo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .est-fundo i{position:absolute;inset:0}
+  .est-fundo .tom{background:linear-gradient(180deg,#3A3835 0%,#242321 50%,#141414 100%)}
+  /* a mesma coroa do papel de parede (coroa_branca.svg, com o recorte da faixa), em fileiras desencontradas */
+  .est-fundo .papel{opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='64' height='72'><defs><mask id='m' maskUnits='userSpaceOnUse' x='0' y='0' width='500' height='500'><rect width='500' height='500' fill='white'/><path fill='black' d='M168,313 a88,28 0 1,0 176,0 a88,28 0 1,0 -176,0 Z'/><path fill='white' d='M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z'/><path fill='black' d='M210,301 a60,13 0 1,0 120,0 a60,13 0 1,0 -120,0 Z'/></mask><g id='c'><g mask='url(%23m)'><path d='M121,199 L190,222 L250,158 L310,222 L379,199 L346,313 L167,313 Z'/><path d='M173.5,321 a83,24 0 1,0 166,0 a83,24 0 1,0 -166,0 Z'/></g></g></defs><g fill='%23F0DFC7'><use xlink:href='%23c' transform='translate(-9.04,-22.96) scale(.16)'/><use xlink:href='%23c' transform='translate(22.96,13.04) scale(.16)'/><use xlink:href='%23c' transform='translate(-41.04,13.04) scale(.16)'/></g></svg>");
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 100%)}
+  .est-fundo .grao{opacity:.3;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .est-mod{color:#F0DFC7}
+}
 @media (max-width:600px){
-  .marca span{display:none}.btn{padding:13px 16px;font-size:14px}
+  .marca b{display:none}.pdf-longo{display:none}
   .abre .anel{opacity:.22;right:-55%}
-  html{scroll-padding-top:120px}
+  html{scroll-padding-top:60px}
 }
 </style></head>
 <body>
 <header class="barra">
   <div class="in">
-    <a class="marca" href="#inicio"><img id="logoBarra" src="simbolo_preto.svg" alt=""><div><b>POVO DO REINO</b><span>Manual de identidade visual</span></div></a>
-    <a class="btn" id="baixar1" href="manual.pdf" download="Manual da Marca - Povo do Reino.pdf">Baixar PDF</a>
+    <a class="marca" href="#inicio" aria-label="Povo do Reino: voltar ao início"><img id="logoBarra" src="simbolo_preto.svg" alt=""><b>POVO DO REINO</b></a>
+    <nav class="idx" id="idx" aria-label="Seções do manual"></nav>
+    <a class="btn" id="baixar1" href="https://drive.google.com/uc?export=download&amp;id=1uYZ3cia0x2nEVK01zATzPobguDrcED33" target="_blank" rel="noopener"><span class="pdf-longo">Baixar&nbsp;</span>PDF</a>
   </div>
-  <nav class="idx" id="idx" aria-label="Seções do manual"></nav>
   <div class="progresso" id="progresso"></div>
 </header>
 
@@ -139,7 +192,7 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
     <small>COMUNIDADE CRISTÃ POVO DO REINO</small>
     <h1>Manual de identidade visual</h1>
     <p>Tudo o que a marca precisa para aparecer do mesmo jeito em qualquer lugar: símbolo, cores, letras, grafismos, ícones e modelos. Navegue pelas páginas ou baixe o PDF completo.</p>
-    <div class="acoes"><a class="btn" id="baixar2" href="manual.pdf" download="Manual da Marca - Povo do Reino.pdf">Baixar o manual em PDF</a><span class="ver" id="ver"></span></div>
+    <div class="acoes"><a class="btn" id="baixar2" href="https://drive.google.com/uc?export=download&amp;id=1uYZ3cia0x2nEVK01zATzPobguDrcED33" target="_blank" rel="noopener">Baixar o manual em PDF</a><span class="ver" id="ver"></span></div>
     <div class="aviso" id="aviso" role="status"></div>
   </div>
 </section>
@@ -154,6 +207,8 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
     <div class="arq" id="arqLogos"></div>
     <div class="grupo">Ícones dos destaques</div>
     <div class="arq" id="arqIcones"></div>
+    <div class="grupo">Logotipos dos ministérios</div>
+    <div class="arq" id="arqMinisterios"></div>
   </div>
 </section>
 
@@ -161,13 +216,21 @@ footer{max-width:1320px;margin:0 auto;padding:28px max(4vw,16px) 48px;font:400 1
   <div class="topo"><span id="telaNome"></span><button class="redondo" id="ant" type="button" aria-label="Página anterior">‹</button><button class="redondo" id="prox" type="button" aria-label="Próxima página">›</button><button class="redondo" id="fechar" type="button" aria-label="Fechar">×</button></div>
   <div class="palco" id="telaPalco"><img class="folha" id="folha" alt=""></div>
 </div>
+<div class="fora" id="fora" role="dialog" aria-modal="true" aria-labelledby="foraTit">
+  <div class="caixa">
+    <b id="foraTit">Abra no navegador para baixar</b>
+    <p>Este aplicativo não deixa salvar arquivos. Abra o manual no Chrome ou no Safari, clique em Baixar PDF de novo, e o arquivo vem na hora.</p>
+    <div class="acoes2"><a class="btn" id="foraAbrir" href="https://claude.ai/artifact/QMpmftb5LyyL4roGZp91Hx" target="_blank" rel="noopener">Abrir no navegador</a><button class="btn claro2" id="foraCopiar" type="button">Copiar link</button></div>
+    <button class="redondo2" id="foraFechar" type="button" aria-label="Fechar">×</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <footer><span>Comunidade Cristã Povo do Reino · Servimos ao Rei e ao seu Reino.</span><span id="rodVer"></span></footer>
 
 <script>
 {
-const VERSAO = 'Versão 2.1 · atualizado em 09/12/2026';
+const VERSAO = 'Versão 3.1 · atualizado em 11/12/2026';
 const PDF = 'manual.pdf';
 const PAGINAS = [
   ['simbolo','02','O símbolo','02_simbolo'],
@@ -177,13 +240,16 @@ const PAGINAS = [
   ['degrades','06','Degradês','06_degrades'],
   ['tipografia','07','Tipografia','07_tipografia'],
   ['grafismos','08','Grafismos','08_grafismos'],
-  ['usos-incorretos','09','Usos incorretos','09_usos_incorretos'],
-  ['aplicacoes','10','Aplicações digitais','10_aplicacoes_digitais'],
+  ['efeitos','09','Efeitos','09_efeitos'],
+  ['usos-incorretos','10','Usos incorretos','10_usos_incorretos'],
   ['icones','11','Ícones','11_icones'],
   ['stories','12','Stories','12_stories'],
-  ['sugestoes','13','Sugestões (em teste)','13_sugestoes'],
-  ['encerramento','14','Encerramento','14_contracapa'],
-];
+  ['ministerios','13','Nossos ministérios','13_ministerios'],
+  ['huns','14','Clube H.U.N.S','14_huns'],
+  ['acao-do-reino','15','Ação do Reino','15_acao'],
+  ['criancas-do-reino','16','Crianças do Reino','16_criancas'],
+  ['ebpr','17','Escola Bíblica','17_ebpr'],
+  ['encerramento','18','Encerramento','18_contracapa'],];
 const LOGOS = [
   ['logo_vertical_preto.svg','Logo vertical','preto',0],
   ['logo_vertical_branco.svg','Logo vertical','branco',1],
@@ -201,19 +267,31 @@ $('ver').textContent = VERSAO; $('rodVer').textContent = VERSAO;
 
 $('idx').innerHTML = PAGINAS.map(([id, n, t]) => `<a href="#${id}" data-id="${id}">${n} ${t}</a>`).join('') + '<a href="#arquivos" data-id="arquivos">Arquivos</a>';
 const CORES = [
-  ['Preto Reino','#141414'],['Branco','#FFFFFF'],['Bege','#E9DCC8'],['Caramelo','#B27A45'],['Café','#3B2619'],
-  ['Musgo','#5F6B3E'],['Floresta','#1E3A1F'],['Folha','#6A9C2C'],['Broto','#BFD86E'],['Dourado','#D9A23B'],
+  ['Preto Reino','#141414'],['Branco','#FFFFFF'],['Bege','#F0DFC7'],['Areia','#B27A45'],['Marrom café','#5C3D2A'],
+  ['Brasa','#9F4A29'],['Verde musgo','#5F6B3E'],
 ];
 const paleta = `<div class="paleta"><em>Clique numa cor para copiar o código:</em>${CORES.map(([n, h]) =>
   `<button class="cor" type="button" data-hex="${h}" data-nome="${n}"><i style="background:${h}"></i><span><b>${n}</b> ${h}</span></button>`).join('')}</div>`;
+const DRIVE_STORIES = 'https://drive.google.com/drive/folders/1jAgEBwA7t9jJHGOryod5_1m_FBgP6nOk?usp=sharing';
+const DRIVE_PAPEIS = 'https://drive.google.com/drive/folders/1ClbSTeYJ3QXqNamSdAxCbG1TOWDwr8j5?usp=sharing';
+const quadroDrive = (titulo, texto, botao, link) => `<div class="modelos"><div><b>${titulo}</b><p>${texto}</p></div><a class="btn" href="${link}" target="_blank" rel="noopener">${botao}</a></div>`;
+const EXTRAS = {
+  grafismos: quadroDrive('Baixe os papéis de parede', 'Os papéis de parede com o padrão de coroas ficam numa pasta do Google Drive, em quatro cores, liso e em degradê. Baixe, use na tela do celular e compartilhe com a igreja.', 'Abrir papéis no Drive', DRIVE_PAPEIS),
+  stories: quadroDrive('Use os stories como modelo no Canva', 'Os modelos de stories ficam numa pasta do Google Drive. Abra o arquivo no Canva e use como template: troque o texto e a foto, e mantenha a coroa, as letras e as cores como estão.', 'Abrir modelos no Drive', DRIVE_STORIES),
+};
 
 $('paginas').innerHTML = PAGINAS.map(([id, n, t, f], i) =>
-  `<section class="pg" id="${id}"><h2><b>${n}</b>${t}</h2><div class="quadro"><img src="${f}.png" alt="Página ${n}: ${t}" width="1920" height="1080" ${i > 1 ? 'loading="lazy"' : ''} decoding="async"><button class="abrir" type="button" data-i="${i}" aria-label="Abrir ${t} em tela cheia"></button><button class="selo" type="button" data-i="${i}">Ver em tela cheia</button></div>${id === 'cores' ? paleta : ''}</section>`).join('');
+  `<section class="pg" id="${id}"><h2><b>${n}</b>${t}</h2><div class="quadro"><img src="${f}.png" alt="Página ${n}: ${t}" width="1920" height="1080" ${i > 1 ? 'loading="lazy"' : ''} decoding="async"><button class="abrir" type="button" data-i="${i}" aria-label="Abrir ${t} em tela cheia"></button><button class="selo" type="button" data-i="${i}">Ver em tela cheia</button></div>${id === 'cores' ? paleta : ''}${EXTRAS[id] || ''}</section>`).join('');
 
 // logos: no hover mostra a versão oposta, no fundo oposto
 const oposto = (f) => f.includes('preto') ? f.replace('preto', 'branco') : f.includes('branco') ? f.replace('branco', 'preto') : f.includes('preta') ? f.replace('preta', 'branca') : f.replace('branca', 'preta');
 $('arqLogos').innerHTML = LOGOS.map(([f, n, c, esc]) =>
   `<button type="button" data-f="${f}" data-nome="${f}"><div class="vis"><div class="l a" style="background:${esc ? '#141414' : '#fff'}"><img src="${f}" alt=""></div><div class="l b" style="background:${esc ? '#fff' : '#141414'}"><img src="${oposto(f)}" alt=""></div></div><b>${n}</b><span>${c} · SVG</span></button>`).join('');
+// ministérios: colorido, positivo e negativo de cada um
+const MIN = [['huns', 'Clube H.U.N.S', '#fff'], ['acao', 'Ação do Reino', '#fff'], ['criancas', 'Crianças do Reino', '#1A2650'], ['ebpr', 'Escola Bíblica', '#F5F0E8', 'png']];
+const VMIN = [['colorido', 'colorido'], ['positivo', 'positivo (preto)'], ['negativo', 'negativo (branco)']];
+$('arqMinisterios').innerHTML = MIN.map(([id, n, fc, ext = 'svg']) => VMIN.map(([v, rot]) => { const f = `ministerio_${id}_${v}.${ext}`, bg = v === 'negativo' ? '#141414' : v === 'colorido' ? fc : '#fff';
+  return `<button type="button" data-f="${f}" data-nome="ministerio_${id}_${v}.${ext}"><div class="vis"><div class="l a" style="background:${bg}"><img src="${f}" alt=""></div><div class="l b" style="background:${bg}"><img src="${f}" alt=""></div></div><b>${n}</b><span>${rot} · ${ext.toUpperCase()}</span></button>`; }).join('')).join('');
 // ícones: no hover o círculo ganha a cor da paleta, como nos destaques
 const COR_ICONE = { igreja: ['#5F6B3E', 1], cultos: ['#C8A982', 0], localizacao: ['#5C3D2A', 1], testemunhos: ['#E9DCC8', 0], 'comece-aqui': ['#141414', 1], benditas: ['#C8A982', 0], criancas: ['#5F6B3E', 1], kainos: ['#E9DCC8', 0], palavra: ['#141414', 1] };
 $('arqIcones').innerHTML = ICONES.map(([f, n]) => { const [c, b] = COR_ICONE[f];
@@ -268,10 +346,73 @@ const ativar = (q) => {
   const [, n, t, f] = PAGINAS[quadros.indexOf(q)];
   const v = document.createElement('iframe');
   v.className = 'vivo'; v.src = `${f}.html`; v.title = `${n} ${t}`; v.tabIndex = -1; v.setAttribute('allow', 'clipboard-write');
-  v.addEventListener('load', () => { v.classList.add('ok'); q.classList.add('vivo-on'); });
+  v.addEventListener('load', () => {
+    // a página foi preparada antes de aparecer: os blocos esperam espalhados e se juntam quando ela entra na tela
+    if (!naTela.has(q)) espalha(v, q);
+    v.classList.add('ok'); q.classList.add('vivo-on');
+  });
   q.append(v); escalaViva(q);
 };
 const desativar = (q) => { const v = q.querySelector('.vivo'); if (v) v.remove(); q.classList.remove('vivo-on'); };
+
+// rolagem: os blocos de cada página vêm de fora para o centro e se encaixam
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const naTela = new Set();
+const espalha = (v, q) => {
+  if (semMovimento) return;
+  let doc; try { doc = v.contentDocument; } catch (e) { return; }
+  const pag = doc && doc.querySelector('.pagina'); if (!pag) return;
+  const blocos = [...pag.children].filter((b) => b.offsetWidth);
+  blocos.forEach((b, i) => {
+    const dx = b.offsetLeft + b.offsetWidth / 2 - 960, dy = b.offsetTop + b.offsetHeight / 2 - 540;
+    b.style.transition = 'none';
+    b.style.transform = `translate(${dx * .22}px, ${dy * .22}px) scale(.92) rotate(${i % 2 ? 1.2 : -1.2}deg)`;
+  });
+  q.dataset.espera = '1';
+  if (naTela.has(q)) junta(v, q);
+};
+const junta = (v, q) => {
+  if (!q.dataset.espera) return; delete q.dataset.espera;
+  let doc; try { doc = v.contentDocument; } catch (e) { return; }
+  const blocos = [...doc.querySelector('.pagina').children];
+  void doc.body.offsetWidth;
+  blocos.forEach((b, i) => {
+    b.style.transition = `transform .9s cubic-bezier(.2,.8,.2,1) ${i * 70}ms`;
+    b.style.transform = '';
+    b.addEventListener('transitionend', () => { b.style.transition = ''; }, { once: true });
+  });
+};
+// rolagem sem página viva (celular, ou antes de ela carregar): a imagem é recortada nos mesmos blocos e eles se juntam
+const BLOCOS = {"01_capa":[[56,56,1808,968]],"02_simbolo":[[56,56,1060,968],[1140,56,724,968]],"03_versoes":[[56,56,420,968],[500,56,901,472],[1425,56,439,472],[500,552,439,472],[963,552,439,472],[1425,552,439,472]],"04_protecao":[[56,56,991,968],[1071,56,793,243],[1071,323,793,447],[1071,794,793,230]],"05_cores":[[56,56,1260,300],[1340,56,250,300],[1614,56,250,300],[56,426,349,598],[421,426,349,598],[786,426,349,598],[1150,426,349,598],[1515,426,349,598]],"06_degrades":[[56,56,420,968],[500,56,254,968],[778,56,254,968],[1055,56,254,968],[1333,56,254,968],[1610,56,254,968]],"07_tipografia":[[56,56,530,968],[610,56,530,968],[1164,56,700,968]],"08_grafismos":[[56,56,400,968],[480,56,388,968],[892,56,517,968],[1433,56,431,968]],"09_efeitos":[[56,56,400,968],[480,56,387,968],[891,56,387,968],[1302,56,562,968]],"10_usos_incorretos":[[56,56,420,968],[500,56,439,472],[963,56,439,472],[1425,56,439,472],[500,552,439,472],[963,552,439,472],[1425,552,439,472]],"11_icones":[[56,56,420,968],[500,56,1364,968]],"12_stories":[[56,56,380,968],[460,56,1404,968]],"13_ministerios":[[56,56,1808,968]],"14_huns":[[56,56,460,968],[540,56,425,895],[989,56,425,895],[1439,56,425,895],[540,975,425,49],[989,975,425,49],[1439,975,425,49]],"15_acao":[[56,56,460,968],[540,56,425,895],[989,56,425,895],[1439,56,425,895],[540,975,425,49],[989,975,425,49],[1439,975,425,49]],"16_criancas":[[56,56,460,968],[540,56,425,895],[989,56,425,895],[1439,56,425,895],[540,975,425,49],[989,975,425,49],[1439,975,425,49]],"17_ebpr":[[56,56,460,968],[540,56,1324,505],[540,585,650,439],[1214,585,650,439]],"18_contracapa":[[56,56,1808,968]]};
+const montada = new WeakSet();
+const juntaImagem = (q) => {
+  if (montada.has(q) || semMovimento) return; montada.add(q);
+  if (q.querySelector('.vivo.ok')) return;
+  const img = q.querySelector('img'), f = PAGINAS[quadros.indexOf(q)][3], rs = BLOCOS[f];
+  if (!img || !rs || !rs.length) return;
+  // imagem ainda chegando: anima assim que ela carregar, se a página ainda estiver na tela
+  if (!img.complete || !img.naturalWidth) { montada.delete(q); img.addEventListener('load', () => { if (naTela.has(q)) juntaImagem(q); }, { once: true }); return; }
+  const cam = document.createElement('div'); cam.className = 'pecas';
+  rs.forEach(([x, y, w, h], i) => {
+    const p = document.createElement('div'); p.className = 'peca';
+    p.style.cssText = `left:${x / 19.2}%;top:${y / 10.8}%;width:${w / 19.2}%;height:${h / 10.8}%`;
+    const im = document.createElement('img'); im.src = img.currentSrc || img.src; im.alt = '';
+    im.style.cssText = `width:${1920 / w * 100}%;left:${-x / w * 100}%;top:${-y / h * 100}%`;
+    p.append(im); cam.append(p);
+    const dx = (x + w / 2 - 960) * .22 / w * 100, dy = (y + h / 2 - 540) * .22 / h * 100;
+    p.animate([{ transform: `translate(${dx}%, ${dy}%) scale(.92) rotate(${i % 2 ? 1.2 : -1.2}deg)` }, { transform: 'none' }],
+      { duration: 900, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+  });
+  q.append(cam);
+  setTimeout(() => cam.remove(), 900 + rs.length * 70 + 100);
+};
+const obsTela = new IntersectionObserver((ents) => {
+  for (const e of ents) {
+    if (e.isIntersecting) { naTela.add(e.target); const v = e.target.querySelector('.vivo.ok'); if (v && e.target.dataset.espera) { montada.add(e.target); junta(v, e.target); } else juntaImagem(e.target); }
+    else naTela.delete(e.target);
+  }
+}, { threshold: .3 });
+document.querySelectorAll('.quadro').forEach((q) => obsTela.observe(q));
 if (podeVivo) {
   const perto = new Set();
   let parado = 0;
@@ -279,7 +420,7 @@ if (podeVivo) {
   const obs = new IntersectionObserver((ents) => {
     for (const e of ents) { if (e.isIntersecting) perto.add(e.target); else { perto.delete(e.target); desativar(e.target); } }
     prepara();
-  }, { rootMargin: '250px 0px' });
+  }, { rootMargin: '600px 0px' });
   quadros.forEach((q) => { obs.observe(q); q.addEventListener('mouseenter', () => ativar(q)); });
   addEventListener('scroll', prepara, { passive: true });
 }
@@ -308,14 +449,161 @@ const tema = () => { const esc = document.documentElement.dataset.theme === 'dar
 tema(); new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
 
-// downloads: os vetores ficam na mesma pasta do site, então o navegador baixa direto.
-const salvar = (url, nome) => {
-  const a = document.createElement('a');
-  a.href = url; a.download = nome;
-  document.body.append(a); a.click(); a.remove();
-  toast(`Baixando ${nome}`);
+// downloads
+// O Claude libera o download de forma assíncrona: no clique, espera essa resposta (até 6 s) em vez de desistir.
+// Se este aplicativo não salva arquivos, mostra um painel com o link do manual para abrir no navegador.
+const LINK_SITE = 'https://claude.ai/artifact/QMpmftb5LyyL4roGZp91Hx';
+let dl = null;
+const aviso = (t) => { $('aviso').textContent = t; if (t) toast(t); };
+const pedidoDl = (window.claude && claude.use) ? claude.use('downloads').then((d) => (dl = d)).catch(() => null) : Promise.resolve(null);
+const pegaDl = () => dl ? Promise.resolve(dl) : Promise.race([pedidoDl, new Promise((r) => setTimeout(() => r(null), 6000))]);
+// o PDF fica no Google Drive (link direto nos botões). Os vetores: se o Claude não liberar o download, o código SVG é copiado.
+const semDownload = async (url, nome) => {
+  if (!/\.svg$/i.test(url)) { $('fora').classList.add('on'); $('foraAbrir').focus(); return; }
+  try { const svg = await (await fetch(url)).text(); await navigator.clipboard.writeText(svg); toast(`Código SVG de ${nome} copiado. Cole num arquivo .svg ou direto no site.`); }
+  catch { $('fora').classList.add('on'); $('foraAbrir').focus(); }
 };
-document.querySelectorAll('.arq button').forEach((b) => b.addEventListener('click', () => salvar(b.dataset.f, b.dataset.nome)));
+$('foraFechar').addEventListener('click', () => $('fora').classList.remove('on'));
+$('foraCopiar').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(LINK_SITE); e.target.textContent = 'Link copiado'; }
+  catch { e.target.textContent = LINK_SITE; }
+});
+
+const salvar = async (url, nome, botao) => {
+  const txt = botao.textContent; botao.disabled = true;
+  if (botao.classList.contains('btn')) botao.textContent = 'Preparando…';
+  try {
+    const d = await pegaDl();
+    if (!d) { await semDownload(url, nome); return; }
+    const r = await fetch(url); if (!r.ok) throw { code: 'fetch' };
+    const blob = await r.blob();
+    await d.save({ filename: nome, data: blob });
+    aviso('');
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'declined') aviso('');
+    else if (c === 'rate_limited') aviso('Espere um instante e tente de novo.');
+    else if (c === 'fetch') aviso('Não foi possível preparar o arquivo. Tente de novo.');
+    else await semDownload(url, nome);
+  } finally { botao.disabled = false; if (botao.classList.contains('btn')) botao.textContent = txt; }
+};
+document.querySelectorAll('.arq button').forEach((b) => b.addEventListener('click', () => salvar(b.dataset.f, b.dataset.nome, b)));
+}
+
+// 12 Stories no celular: esteira. Arrasta para o lado, corre com inércia, freia lisa e encaixa num modelo.
+{
+const NOMES = {oracao:'Oração',palavra:'Palavra',louvor:'Louvor',abertura:'Abertura',convite:'Convite',registro:'Registro',dom:'Domingo',qua:'Quarta'};
+const ITENS = ['m1_oracao_bege','m1_palavra_brasa','m1_louvor_marrom','m1_abertura_verde',
+  'm2_dom_bege_convite','m2_dom_marrom_oracao','m2_dom_verde_abertura','m2_qua_bege_palavra','m2_qua_brasa_louvor','m2_qua_verde_registro'].map((f) => {
+  const p = f.split('_'), m = p[0] === 'm1' ? 1 : 2;
+  return {src: `v3_${f}.jpg`, m, nome: m === 1 ? NOMES[p[1]] : `${NOMES[p[3]]} · ${NOMES[p[1]]}`, cor: p[2]};
+});
+const N = ITENS.length, DIVISA = 3.5, S = 66, K = 4.6;
+const caixa = document.createElement('div'); caixa.className = 'est';
+caixa.innerHTML = `<div class="est-mod"></div><div class="est-palco" aria-hidden="true"></div>
+  <div class="est-nome" aria-live="polite"><b></b><small></small></div>
+  <div class="est-fila" tabindex="0" role="listbox" aria-label="Escolha o story: arraste para o lado ou use as setas"></div>
+  <p class="est-dica">arraste para o lado</p>`;
+const sec = document.getElementById('stories');
+sec.querySelector('.quadro').after(caixa);
+const palco = caixa.querySelector('.est-palco'), fila = caixa.querySelector('.est-fila');
+const grandes = ITENS.map((it) => { const d = document.createElement('div'); d.className = 'est-g'; d.innerHTML = `<img src="${it.src}" alt="" draggable="false" loading="lazy" decoding="async">`; palco.append(d); return d; });
+const minis = ITENS.map((it, i) => { const d = document.createElement('div'); d.className = 'est-m'; d.dataset.i = i; d.setAttribute('role', 'option'); d.setAttribute('aria-label', `Modelo 0${it.m}, ${it.nome}, ${it.cor}`); d.innerHTML = `<img src="${it.src}" alt="" draggable="false" loading="lazy" decoding="async">`; fila.append(d); return d; });
+const divisa = document.createElement('div'); divisa.className = 'est-div'; fila.append(divisa);
+const fundo = document.createElement('div'); fundo.className = 'est-fundo';
+fundo.innerHTML = '<i class="tom"></i><i class="papel"></i><i class="grao"></i>';
+caixa.prepend(fundo);
+
+let pos = 1, alvo = null, arrasto = null, ultimo = -1, ultimoWheel = -1e9, rodando = false, tAnt = 0;
+const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+const borracha = (p) => p < 0 ? p * 0.3 : p > N - 1 ? N - 1 + (p - (N - 1)) * 0.3 : p;
+const largG = () => palco.clientHeight * 9 / 16;
+const esteira = (d, linha) => {
+  const ad = Math.abs(d), x = Math.sign(d) * (S * ad + 22 * Math.min(ad, 1));
+  const s = linha ? 1 : 0.64 + 0.86 * Math.exp(-1.05 * ad), o = Math.max(0, 1 - 0.27 * ad);
+  return `transform:translate3d(${x.toFixed(2)}px,0,0) scale(${s.toFixed(4)});opacity:${(linha ? o * .7 : o).toFixed(3)};z-index:${100 - Math.round(ad * 10)}`;
+};
+const pintar = () => {
+  const W = largG(), G = W + 18;
+  for (let i = 0; i < N; i++) {
+    const d = i - pos, ad = Math.abs(d);
+    grandes[i].style.transform = `translate3d(${(d * G - W / 2).toFixed(2)}px,0,0) scale(${(1 - 0.1 * Math.min(ad, 1)).toFixed(4)})`;
+    grandes[i].style.opacity = ad > 2.2 ? 0 : (1 - 0.55 * Math.min(ad, 1)).toFixed(3);
+    minis[i].style.cssText = esteira(d);
+  }
+  divisa.style.cssText = esteira(DIVISA - pos, true);
+};
+const rotulos = () => {
+  const i = lim(Math.round(pos), 0, N - 1);
+  if (i === ultimo) return;
+  if (ultimo !== -1 && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }   // Android vibra; iPhone segue sem vibrar
+  ultimo = i;
+  const it = ITENS[i];
+  caixa.querySelector('.est-nome b').textContent = it.nome;
+  caixa.querySelector('.est-nome small').textContent = `Modelo 0${it.m} · ${it.cor}`;
+  caixa.querySelector('.est-mod').textContent = it.m === 1 ? 'Modelo 01 · 4 cores' : 'Modelo 02 · 6 momentos';
+  minis.forEach((m, k) => m.setAttribute('aria-selected', k === i));
+};
+const irPara = (T) => { alvo = lim(T, 0, N - 1); };
+const passo = (dt) => {
+  if (arrasto || alvo === null) return false;
+  pos += (alvo - pos) * (1 - Math.exp(-K * 1.55 * dt));
+  if (Math.abs(alvo - pos) < 0.0015) { pos = alvo; alvo = null; }
+  return true;
+};
+const laco = (ts) => {
+  const t = ts / 1000, dt = Math.min(0.05, t - tAnt); tAnt = t;
+  if (!arrasto && alvo === null && t - ultimoWheel > 0.14 && Math.abs(pos - Math.round(pos)) > 1e-4) irPara(Math.round(pos));
+  const mexeu = passo(dt) || arrasto || t - ultimoWheel < 0.2;
+  pintar(); rotulos();
+  if (mexeu || alvo !== null) requestAnimationFrame(laco); else rodando = false;
+};
+const acordar = () => { if (!rodando) { rodando = true; tAnt = performance.now() / 1000; requestAnimationFrame(laco); } };
+for (const el of [fila, palco]) {
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    el.setPointerCapture(e.pointerId);
+    const m = e.target.closest('.est-m'), t = e.timeStamp / 1000;
+    alvo = null;
+    arrasto = {el, x0: e.clientX, p0: pos, u: el === palco ? largG() + 18 : S, am: [[t, pos]], mov: 0, t0: t, alvoI: m ? +m.dataset.i : null};
+    acordar();
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!arrasto || arrasto.el !== el) return;
+    const t = e.timeStamp / 1000, dx = e.clientX - arrasto.x0;
+    arrasto.mov = Math.max(arrasto.mov, Math.abs(dx));
+    pos = borracha(arrasto.p0 - dx / arrasto.u);
+    arrasto.am.push([t, pos]);
+    while (arrasto.am.length > 2 && t - arrasto.am[0][0] > 0.1) arrasto.am.shift();
+    acordar();
+  });
+  const fim = (e) => {
+    if (!arrasto || arrasto.el !== el) return;
+    const a = arrasto, t = e.timeStamp / 1000; arrasto = null;
+    if (a.mov < 6 && a.alvoI != null && t - a.t0 < 0.4) { irPara(a.alvoI); acordar(); return; }   // toque numa miniatura
+    const p = a.am[0], q = a.am[a.am.length - 1];
+    let v = q[0] - p[0] > 0.012 && t - q[0] <= 0.08 ? (q[1] - p[1]) / (q[0] - p[0]) : 0;
+    v = lim(v, -38, 38);
+    irPara(Math.round(pos + v / K)); acordar();
+  };
+  el.addEventListener('pointerup', fim);
+  el.addEventListener('pointercancel', fim);
+  el.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) && el === palco) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!d) return;
+    e.preventDefault(); alvo = null;
+    pos = borracha(lim(pos + d / (el === palco ? largG() + 18 : S), -0.4, N - 0.6));
+    ultimoWheel = performance.now() / 1000; acordar();
+  }, {passive: false});
+}
+fila.addEventListener('keydown', (e) => {
+  const base = Math.round(alvo ?? pos);
+  if (e.key === 'ArrowRight') irPara(base + 1); else if (e.key === 'ArrowLeft') irPara(base - 1);
+  else if (e.key === 'Home') irPara(0); else if (e.key === 'End') irPara(N - 1); else return;
+  e.preventDefault(); acordar();
+});
+addEventListener('resize', pintar);
+pintar(); rotulos();
 }
 </script>
 </body></html>
